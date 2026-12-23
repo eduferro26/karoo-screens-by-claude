@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ExtensionInfo
+    displayName="@string/app_name"
+    icon="@drawable/ic_screens"
+    id="karoo-screens">
+
+    <DataType
+        typeId="basica"
+        displayName="@string/screen_basic"
+        description="@string/screen_basic_desc"
+        graphical="true"
+        icon="@drawable/ic_screens" />
+</ExtensionInfo>

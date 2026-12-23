@@ -1,0 +1,72 @@
+name: Compilar y publicar APK
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "25"
+
+      - uses: gradle/actions/setup-gradle@v6
+
+      - name: Tests y APK
+        run: ./gradlew testDebugUnitTest assembleRelease --stacktrace
+
+      - name: Capturas dibujadas por los tests
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: capturas
+          path: app/build/capturas/
+          if-no-files-found: ignore
+
+      # El Karoo y la app Companion leen manifest.json para saber qué versión hay publicada.
+      - name: Preparar APK y manifest.json
+        run: |
+          cp app/build/outputs/apk/release/app-release.apk karoo-screens.apk
+          python3 - <<'PY'
+          import json, os
+          run = int(os.environ["GITHUB_RUN_NUMBER"])
+          m = json.load(open("app/manifest.json"))
+          m["latestVersion"] = f"0.1.0-b{run}"
+          m["latestVersionCode"] = 1 + run
+          json.dump(m, open("manifest.json", "w"), indent=4, ensure_ascii=False)
+          PY
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: karoo-screens-apk
+          path: karoo-screens.apk
+
+      # Solo la rama por defecto publica versión, con una URL fija para la app Companion.
+      - name: Publicar versión
+        if: github.event_name == 'push' && github.ref_name == github.event.repository.default_branch
+        uses: softprops/action-gh-release@v3
+        with:
+          tag_name: v0.1.0-b${{ github.run_number }}
+          name: Karoo Screens 0.1.0 (compilación ${{ github.run_number }})
+          target_commitish: ${{ github.sha }}
+          files: |
+            karoo-screens.apk
+            manifest.json
+          make_latest: true
+          body: |
+            Para instalar en el Karoo: abre este enlace en el móvil y compártelo con la app Hammerhead Companion:
+            https://github.com/${{ github.repository }}/releases/latest/download/karoo-screens.apk
