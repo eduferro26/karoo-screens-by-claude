@@ -1,0 +1,35 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><title>Pantalla básica</title>
+<style>
+@font-face{font-family:RC;font-weight:500;src:url(fuentes/roboto-condensed-latin-500-normal.woff2)}
+@font-face{font-family:RC;font-weight:700;src:url(fuentes/roboto-condensed-latin-700-normal.woff2)}
+*{box-sizing:border-box;margin:0}
+body{font-family:RC;background:#d5d8db;color:#111;width:1680px;padding:48px 60px;display:grid;grid-template-columns:repeat(3,480px);gap:28px 60px}
+h2{font-size:38px;line-height:1.15}h2 small{display:block;font-weight:500;font-size:26px;color:#444}
+.s{--bg:#fff;--ink:#000;--mut:#4a4f55;--line:#000;--off:#d3d7db;width:480px;height:800px;background:var(--bg);color:var(--ink);display:flex;flex-direction:column;font-variant-numeric:tabular-nums}
+.n{--bg:#000;--ink:#fff;--mut:#b4bac1;--line:#5a6067;--off:#33383d}
+.b{position:relative;padding:16px 22px 0;border-bottom:3px solid var(--line)}
+.l{font-size:28px;font-weight:700;letter-spacing:.04em;color:var(--mut);line-height:1;display:flex;justify-content:space-between}
+.v{font-weight:700;letter-spacing:-.03em;line-height:.88}
+.p{height:310px}.p .v{font-size:290px;margin-top:4px}
+.h{height:290px}.h .v{font-size:250px;margin-top:8px}
+.d{flex:1;display:grid;grid-template-columns:1fr 1fr}.d>div{padding:20px 22px}.d>div+div{border-left:3px solid var(--line)}
+.d .v{font-size:106px;margin-top:16px}
+.fill{background:var(--z);color:#000}.fill .l{color:#000}
+.split{display:grid;grid-template-columns:1fr 126px;padding:0}.split>div{padding:16px 0 0 22px}.split>div+div{border-left:3px solid var(--line);padding-left:18px}
+.split .v{font-size:225px;margin-top:20px}.split .zn{font-size:160px;margin-top:52px}
+.h:has(.lad) .v{font-size:236px;margin-top:14px}
+.lad{position:absolute;right:0;top:0;bottom:0;width:92px;display:flex;flex-direction:column-reverse;gap:5px;align-items:flex-end}
+.lad i{flex:1;width:26px;background:var(--off)}
+.lad i.on{flex:2.1;width:92px;background:var(--z);color:#000;font:700 60px/1 RC;display:flex;align-items:center;justify-content:center}
+</style><body><script>
+const Z=['#a8b0b8','#4da3ff','#3ccb6c','#ffb000','#ff5a4a'],z=4,hr=158;
+const lad=z=>'<div class=lad>'+Z.map((c,i)=>`<i ${i+1==z?'class=on':''}>${i+1==z?'Z'+z:''}</i>`).join('')+'</div>';
+const H={
+A:`<div class="b h fill"><div class=l>PULSO</div><div class=v>${hr}</div></div>`,
+B:`<div class="b h split"><div><div class=l>PULSO</div><div class=v>${hr}</div></div><div><div class=l>ZONA</div><div class="v zn">${z}</div></div></div>`,
+C:`<div class="b h"><div class=l>PULSO</div><div class=v>${hr}</div>${lad(z)}</div>`};
+const T={A:['A · Color','El bloque entero toma el color'],B:['B · Campo','La zona es un dato más'],C:['C · Escalera','Posición, color y número']};
+let o='';for(const k in T)o+=`<h2>${T[k][0]}<small>${T[k][1]}</small></h2>`;
+for(const n of ['','n'])for(const k in H)o+=`<div class="s ${n}" style="--z:${Z[z-1]}"><div class="b p"><div class=l><span>POTENCIA</span><span>W</span></div><div class=v>247</div></div>${H[k]}<div class=d><div><div class=l><span>DIST</span><span>KM</span></div><div class=v>42,6</div></div><div><div class=l><span>ASC</span><span>M</span></div><div class=v>1184</div></div></div></div>`;
+document.body.innerHTML=o;
+</script></body></html>
