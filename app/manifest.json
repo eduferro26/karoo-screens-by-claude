@@ -7,5 +7,5 @@
     "latestVersionCode": 1,
     "developer": "eduferro26",
     "description": "Pantallas completas para el Karoo con un estilo propio.",
-    "releaseNotes": "Fondo gris del Karoo entre las tarjetas y tarjetas negras de noche."
+    "releaseNotes": "Corrige la instalación, que se quedaba colgada."
 }
