@@ -7,6 +7,17 @@
         android:icon="@drawable/ic_screens"
         android:label="@string/app_name">
 
+        <!-- Sin una pantalla que abrir, la app no aparece en el menú del Karoo. -->
+        <activity
+            android:name=".AboutActivity"
+            android:exported="true"
+            android:theme="@style/Theme.Screens">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
         <service
             android:name=".ScreensExtension"
             android:exported="true"

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="background">#DDDDDD</color>
+    <color name="card">#FFFFFF</color>
+    <color name="ink">#071D3A</color>
+
+    <style name="Theme.Screens" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/background</item>
+        <item name="android:statusBarColor">@color/background</item>
+    </style>
+</resources>
