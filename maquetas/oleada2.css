@@ -1,0 +1,32 @@
+@font-face{font-family:Arc;src:url(fuentes/archivo-narrow-latin-700-normal.woff2)}
+@font-face{font-family:BarI;src:url(fuentes/barlow-condensed-latin-800-italic.woff2)}
+.k .t5,.k .t6{border:0;border-radius:0;left:0;width:480px}
+/* 5 Traza */
+.t5{font-family:Arc;--bg:#fff;--ink:#111;--mut:#4c4c4c;--off:#dcdcdc;--ln:#111}.t5.n{--bg:#000;--ink:#fff;--mut:#bcbcbc;--off:#343434;--ln:#6a6a6a}
+.t5 .l{font-size:26px}
+.t5 .b{position:relative;border-bottom:3px solid var(--ln)}.t5 .b1{height:236px}.t5 .b2{height:196px}
+.t5 .b .l{position:absolute;left:18px;top:10px}.t5 .b .u{left:auto;right:92px}
+.t5 .b .v{position:absolute;left:16px;top:32px;font-size:148px;line-height:120px}.t5 .b2 .v{font-size:124px;line-height:100px}
+.t5 .b svg{position:absolute;left:0;bottom:0}
+.t5 .lad{position:absolute;right:0;top:0;bottom:0;width:74px;display:flex;flex-direction:column-reverse;gap:4px;align-items:flex-end}
+.t5 .lad i{flex:1;width:22px;background:var(--off)}.t5 .lad i.on{flex:0 0 58px;width:74px;background:var(--z);color:var(--zt);font-size:44px;line-height:56px;text-align:center}
+.t5 .g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);height:209px;grid-template-rows:103px 1fr}
+.t5 .g>div{padding:8px 18px 0}.t5 .g>div:nth-child(even){padding-left:14px}.t5 .g .l{display:flex;justify-content:space-between}.t5 .g .v{font-size:72px;line-height:66px}
+/* 6 Maillot */
+.t6{font-family:BarI;--bg:#fff;--ink:#111;--tab:#111;--ti:#fff;--off:#d4d4d4;--ln:#c4c4c4;--mut:#444}.t6.n{--bg:#000;--ink:#fff;--tab:#fff;--ti:#000;--off:#3a3a3a;--ln:#444;--mut:#bbb}
+.t6 .r{position:relative;height:83px;border-bottom:2px solid var(--ln)}.t6 .r.x{height:155px}
+.t6 .tab{position:absolute;left:-20px;top:0;width:190px;height:100%;background:var(--tab);color:var(--ti);transform:skewX(-12deg)}
+.t6 .tx{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--ti);font-size:32px;line-height:32px}.t6 .r.x .tx{top:40px;font-size:36px}
+.t6 .v{position:absolute;right:76px;top:0;font-size:88px;line-height:80px}.t6 .r.x .v{font-size:136px;line-height:104px}
+.t6 .u{position:absolute;right:12px;bottom:12px;font-size:29px;line-height:30px;color:var(--mut)}.t6 .r.x .u{bottom:62px}
+.t6 .r.x .tab{height:104px}
+.t6 .lad{position:absolute;left:-6px;right:-6px;bottom:0;height:46px;display:flex;gap:5px}
+.t6 .lad i{flex:1;background:var(--off);transform:skewX(-12deg)}.t6 .lad i.on{flex:1.9;background:var(--z);color:var(--zt);font-size:42px;line-height:44px;text-align:center}
+.t6.n .lad i.on,.t5.n .lad i.on{box-shadow:inset 0 0 0 3px #fff}
+.zs.q{grid-template-columns:repeat(5,1fr)}.zs.q .t3,.zs.q .t3>div{height:160px}.zs.q .v{line-height:96px}
+/* los botones pisan los ultimos 18 px: el contenido acaba en y=623 */
+.t5 .b1{height:222px}.t5 .b2{height:184px}.t5 .b .l{top:7px}.t5 .b .v{top:26px}
+.t5 .g{height:210px;grid-template-rows:106px 104px}.t5 .g>div{padding-top:6px}.t5 .g .v{font-size:70px;line-height:62px}
+.t6 .r.x{height:143px}.t6 .r.x .tab{height:98px}.t6 .r.x .v{font-size:128px;line-height:96px}.t6 .lad{height:41px}.t6 .lad i.on{line-height:39px;font-size:39px}
+.t6 .r{height:84px}.t6 .v{font-size:78px;line-height:72px}.t6 .r.x .u{bottom:56px}.t6 .r:last-child{border:0}
+.zs.q{grid-template-columns:repeat(4,227px);gap:20px}.zs.q .t3>div{padding:12px 18px}

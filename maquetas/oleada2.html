@@ -1,0 +1,82 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><title>Segunda oleada</title>
+<style>
+@font-face{font-family:Bar;src:url(fuentes/barlow-condensed-latin-600-normal.woff2)}
+@font-face{font-family:Ant;src:url(fuentes/anton-latin-400-normal.woff2)}
+@font-face{font-family:Dos;src:url(fuentes/tarjetas-800.woff2)}
+i{font-style:normal}
+*{box-sizing:border-box;margin:0;font-weight:400}
+body{background:#c3c8cd;color:#111;width:1680px;padding:48px 60px;display:grid;grid-template-columns:repeat(3,480px);gap:28px 60px}
+h2{font:44px/1.1 Bar}h2 small{display:block;font-size:28px;color:#33383d}
+.s{width:480px;height:800px;overflow:hidden;background:var(--bg);color:var(--ink);font-variant-numeric:tabular-nums;position:relative}
+.v{line-height:1;white-space:nowrap}.l{line-height:1;color:var(--mut);white-space:nowrap}
+
+/* 1 Cabina */
+.t1{font-family:Bar;--bg:#fff;--ink:#000;--mut:#4a4f55;--ln:#000;--off:#d5d9dd}
+.t1.n{--bg:#000;--ink:#fff;--mut:#b4bac1;--ln:#596068;--off:#2c3136}
+.t1 .l{font-size:29px}
+.t1 .top{height:226px;padding:18px 22px;display:flex;justify-content:space-between;border-bottom:2px solid var(--ln)}
+.t1 .top .v{font-size:174px;line-height:.86;margin-top:8px}.t1 .top .av{text-align:right}.t1 .top .av .v{font-size:78px;margin-top:84px}
+.t1 .mid{height:384px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-bottom:2px solid var(--ln)}
+.t1 .m{display:flex;gap:12px}.t1 .m+.m{flex-direction:row-reverse;text-align:right;border-left:2px solid var(--ln)}
+.t1 .m>div:last-child{flex:1;padding:18px 12px 0 0}.t1 .m+.m>div:last-child{padding:18px 0 0 12px}
+.t1 .m .v{font-size:122px;margin:30px 0 38px}
+.t1 .z{display:inline-block;background:var(--z);color:#000;font-size:76px;line-height:1;padding:4px 18px 8px}
+.t1 .lad{width:38px;display:flex;flex-direction:column-reverse;gap:4px}.t1 .lad i{flex:1;background:var(--off)}.t1 .lad i.lo,.t1 .lad i.on{background:var(--z)}
+.t1 .bot{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);height:190px}.t1 .bot>div{padding:18px 22px}.t1 .bot>div+div{border-left:2px solid var(--ln);text-align:right}.t1 .bot .v{font-size:102px;margin-top:8px}
+
+/* 2 Cartel */
+.t2{font-family:Ant;--bg:#fff;--ink:#0a1c4a;--mut:#0a1c4a;--off:#cdd5e6;--b2:#0a1c4a;--i2:#fff;--m2:#b9c8ee;--l2:#3a4f8a}
+.t2.n{--bg:#070d1f;--ink:#fff;--mut:#b9c8ee;--off:#2a3659;--b2:#1a2850;--i2:#fff;--m2:#b9c8ee;--l2:#42558c}
+.t2 .r{height:258px;position:relative}
+.t2 .r .v{position:absolute;left:20px;top:14px;font-size:196px;line-height:176px}
+.t2 .r .x{position:absolute;right:22px;top:20px;text-align:right}.t2 .r .l{font-size:27px;line-height:1.2}
+.t2 .st{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:flex-end;gap:4px}
+.t2 .st i{flex:1;background:var(--off)}.t2 .st i.on{background:var(--z);color:#000;font-size:38px;line-height:1;display:flex;align-items:center;justify-content:center;flex:1.35}
+.t2 .g{position:absolute;left:0;right:0;bottom:0;height:276px;background:var(--b2);color:var(--i2);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:1fr 1fr}
+.t2 .g>div{padding:13px 20px;border-bottom:2px solid var(--l2)}.t2 .g>div:nth-child(even){border-left:2px solid var(--l2)}.t2 .g>div:nth-child(n+3){border-bottom:0}
+.t2 .g .l{font-size:23px;color:var(--m2)}.t2 .g .v{font-size:78px;line-height:88px}
+
+/* 3 Tarjetas */
+.t3{font-family:Dos;--bg:#cfe0dc;--c:#fff;--ink:#06231f;--mut:#36524d;--off:#c9d6d3;padding:12px;display:grid;gap:12px;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:284px 262px 1fr}
+.t3.n{--bg:#000;--c:#12302b;--ink:#fff;--mut:#a9c9c2;--off:#34554f}
+.t3>div{background:var(--c);border-radius:30px;padding:16px 20px;position:relative}.t3 .w{grid-column:1/3}
+.t3 .l{font-size:27px;display:flex;justify-content:space-between}
+.t3 .v{font-size:112px}.t3 .w .v{font-size:200px;line-height:146px;margin-top:0}
+.t3 .h .v,.t3 .sp .v{font-size:126px;line-height:104px;margin-top:14px;letter-spacing:-.02em}
+.t3 .sp .v{font-size:108px}.t3 .sp hr{border:0;border-top:3px solid var(--off);margin:14px 0 12px}.t3 .sp .a{font-size:62px;line-height:48px;display:flex;justify-content:space-between;align-items:flex-end}.t3 .sp .a .l{font-size:27px}
+.t3 .p{position:absolute;left:18px;right:18px;bottom:18px;height:54px;display:flex;gap:6px;align-items:center}
+.t3 .p i{flex:1;height:22px;border-radius:11px;background:var(--off)}.t3 .p i.on{flex:0 0 84px;height:54px;border-radius:27px;background:var(--z);color:#000;font-size:42px;line-height:50px;text-align:center}
+.t3 .h .p{gap:4px}.t3 .h .p i.on{flex-basis:76px}
+.t3 .d .v{font-size:106px;line-height:104px;margin-top:10px;letter-spacing:-.02em}
+</style><link rel="stylesheet" href="marco.css"><link rel="stylesheet" href="anillos.css"><link rel="stylesheet" href="oleada2.css"><body><script>
+const Z=['#0b816b','#0b810b','#caa315','#ca6a15','#b10e40','#5731a4','#484154'],ZT=['#fff','#fff','#000','#000','#fff','#fff','#fff'],P=Z,H=Z.slice(0,5);
+const d={pw:['312',6,P],hr:['176',4,H]};
+const seg=(k,f)=>{const[,z,c]=d[k];return c.map((_,i)=>`<i class="${i+1<z?'lo':i+1==z?'on':''}" style="${f?f(i,c.length):''}">${f!==0&&i+1==z?'Z'+z:''}</i>`).join('')};
+const c=k=>`style="--z:${Z[d[k][1]-1]};--zt:${ZT[d[k][1]-1]}"`;
+const m=(k,l)=>`<div class=m ${c(k)}><div class=lad>${seg(k,0)}</div><div><div class=l>${l}</div><div class=v>${d[k][0]}</div><span class=z>Z${d[k][1]}</span></div></div>`;
+const T1=`<div class=top><div><div class=l>VELOCIDAD</div><div class=v>31,4</div></div><div class=av><div class=l>KM/H</div><div class=v style="margin-top:24px;font-size:74px">27,8</div><div class=l style="margin-top:8px">MEDIA</div></div></div><div class=mid>${m('pw','POTENCIA')}${m('hr','PULSO')}</div><div class=bot><div><div class=l>DISTANCIA</div><div class=v>42,6</div></div><div><div class=l>ASCENSO</div><div class=v>1184</div></div></div>`;
+const r=(k,l,u)=>`<div class=r ${c(k)}><div class=v>${d[k][0]}</div><div class=x><div class=l>${l}<br>${u}</div></div><div class=st>${seg(k,(i,n)=>`height:${14+i*(46/(n-1))}px`)}</div></div>`;
+const g=(l,v)=>`<div><div class=l>${l}</div><div class=v>${v}</div></div>`;
+const T2=r('pw','POTENCIA','W')+r('hr','PULSO','PPM')+`<div class=g>${g('VELOCIDAD','31,4')}${g('MEDIA','27,8')}${g('DISTANCIA','42,6')}${g('ASCENSO','1184')}</div>`;
+const T3=`<div class=w ${c('pw')}><div class=l><span>Potencia</span><span>W</span></div><div class=v>312</div><div class=p>${seg('pw')}</div></div><div class=h ${c('hr')}><div class=l><span>Pulso</span><span>ppm</span></div><div class=v>176</div><div class=p>${seg('hr')}</div></div><div class=sp><div class=l><span>Velocidad</span><span>km/h</span></div><div class=v>31,4</div><hr><div class=a><span class=l>Media</span>27,8</div></div><div class=d><div class=l><span>Distancia</span><span>km</span></div><div class=v>42,6</div></div><div class=d><div class=l><span>Ascenso</span><span>m</span></div><div class=v>1184</div></div>`;
+const pt=(r,a)=>[240+r*Math.cos(a*Math.PI/180),236+r*Math.sin(a*Math.PI/180)].map(v=>v.toFixed(1)).join(' ');
+const arc=(k,r,w)=>{const[,z,c]=d[k],n=c.length,G=1.6*228/r,S=240,big=k=='pw'?44:62,u=(S-big-G*(n-1))/(n-1);let a=150,o='';
+ for(let i=1;i<=n;i++){const on=i==z,l=on?big:u,b=a+l;o+=`<path d="M${pt(r,a)}A${r} ${r} 0 0 1 ${pt(r,b)}" fill=none stroke="${on?Z[i-1]:'var(--off)'}" stroke-width="${on?w:w*.42}"/>`;
+ if(on){const m=(a+b)/2,q=pt(r,m).split(' ');o+=`<text transform="translate(${q[0]} ${q[1]}) rotate(${m>180&&m<360?m-270:m-90})" text-anchor=middle dy=".36em" font-family=Sai font-size=40 fill="${ZT[i-1]}">Z${i}</text>`}
+ a=b+G}return o};
+const T4=`<svg class=a width=480 height=641>${arc('pw',208,46)}${arc('hr',156,46)}</svg><div class=c style="top:112px"><div class=l>POTENCIA</div><div class=v style="font-size:124px;line-height:104px">312</div></div><div class=c style="top:254px"><div class=l>PULSO</div><div class=v style="font-size:98px;line-height:84px">176</div></div><div class=g>${g('VELOCIDAD','31,4')}${g('MEDIA','27,8')}${g('DISTANCIA','42,6')}${g('ASCENSO','1184')}</div>`;
+// historial inventado: ultimos 5 min, coloreado por zona
+const lim={pw:[137,187,225,262,300,375],hr:[140,157,171,184]},hist={pw:[],hr:[]};let h=138;
+for(let i=0;i<48;i++){const p=i==47?312:Math.max(90,(i<12?165:i<26?250:i<33?150:i<43?285:315)+38*Math.sin(i*2.1)+20*Math.sin(i*5.3));hist.pw.push(p);h=i==47?176:h+((i<12?146:i<26?166:i<33?155:180)-h)*.22;hist.hr.push(h)}
+const tr=(k,H,lo,hi)=>`<svg width=396 height=${H}>`+hist[k].map((v,i)=>{const z=lim[k].filter(x=>v>x).length,y=Math.max(4,(v-lo)/(hi-lo)*H);return `<rect x=${i*8.25} y=${H-y} width=6.6 height=${y} fill="${Z[z]}"/>`}).join('')+'</svg>';
+const bl=(k,l,u,n,H,lo,hi)=>`<div class="b b${n}" ${c(k)}><div class=l>${l}</div><div class="l u">${u}</div><div class=v>${d[k][0]}</div>${tr(k,H,lo,hi)}<div class=lad>${seg(k)}</div></div>`;
+const gu=(l,u,v)=>`<div><div class=l><span>${l}</span><span>${u}</span></div><div class=v>${v}</div></div>`;
+const T5=bl('pw','Potencia','W',1,72,0,350)+bl('hr','Pulso','ppm',2,56,110,185)+`<div class=g>${gu('Velocidad','km/h','31,4')}${gu('Media','km/h','27,8')}${gu('Distancia','km','42,6')}${gu('Ascenso','m','1184')}</div>`;
+const rw=(l,u,v,k)=>`<div class="r ${k?'x':''}" ${k?c(k):''}><div class=tab></div><div class=tx>${l}</div><div class=v>${v}</div><div class=u>${u}</div>${k?`<div class=lad>${seg(k)}</div>`:''}</div>`;
+const T6=rw('POTENCIA','W',312,'pw')+rw('PULSO','PPM',176,'hr')+rw('VELOCIDAD','KM/H','31,4')+rw('MEDIA','KM/H','27,8')+rw('DISTANCIA','KM','42,6')+rw('ASCENSO','M','1184');
+let o='<h2>A · Tarjetas azul<small>La elegida, ahora con unidades</small></h2><h2>B · Traza<small>Añade los últimos 5 minutos</small></h2><h2>C · Maillot<small>Lista en diagonal, una línea por dato</small></h2>';
+const bar='<div class=bar><b>68%</b>18:50</div>',bts='<div class=bt><svg viewBox="0 0 30 30" fill=none stroke=#000 stroke-width=3><path d="M26 15H5M15 5 5 15l10 10"/></svg></div><div class=bt><svg viewBox="0 0 30 30"><path d="M8 5v20l15-10z"/></svg></div>';
+for(const n of['','n'])[[T3,'t3 az'],[T5,'t5'],[T6,'t6']].forEach(([t,c])=>o+=`<div class="k ${n}">${bar}<div class="s ${c} ${n}">${t}</div>${bts}</div>`);
+o+='<h2 style="grid-column:1/4">Tarjetas: números largos y unidades imperiales<small>El número se encoge para caber; la unidad sigue al perfil del Karoo</small></h2><div class="zs q">'+[['Distancia','km','124,8',90],['Velocidad','mph','19,5',104],['Distancia','mi','26,5',104],['Ascenso','ft','3885',86]].map(([l,u,v,f])=>`<div class="t3 az"><div><div class=l><span>${l}</span><span>${u}</span></div><div class=v style="font-size:${f}px">${v}</div></div></div>`).join('')+'</div>';
+document.body.innerHTML=o;
+</script></body></html>
