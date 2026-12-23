@@ -11,8 +11,4 @@
     <string name="distance">Distancia</string>
     <string name="ascent">Ascenso</string>
     <string name="searching">Buscando…</string>
-
-    <string name="about_version">Versión %1$s</string>
-    <string name="about_steps">1. Edita un perfil y añade una página con un solo campo.\n\n2. Elige Karoo Screens y después Pantalla básica.</string>
-    <string name="back">Volver</string>
 </resources>
