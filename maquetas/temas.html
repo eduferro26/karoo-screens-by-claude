@@ -48,7 +48,7 @@ h2{font:44px/1.1 Bar}h2 small{display:block;font-size:28px;color:#33383d}
 .t3 .p i{flex:1;height:22px;border-radius:11px;background:var(--off)}.t3 .p i.on{flex:0 0 84px;height:54px;border-radius:27px;background:var(--z);color:#000;font-size:42px;line-height:50px;text-align:center}
 .t3 .h .p{gap:4px}.t3 .h .p i.on{flex-basis:76px}
 .t3 .d .v{font-size:106px;line-height:104px;margin-top:10px;letter-spacing:-.02em}
-</style><body><script>
+</style><link rel="stylesheet" href="marco.css"><body><script>
 const P=['#a8b0b8','#4da3ff','#3ccb6c','#ffd21f','#ff9a1f','#ff5a4a','#c77dff'],H=['#a8b0b8','#4da3ff','#3ccb6c','#ff9a1f','#ff5a4a'];
 const d={pw:['312',6,P],hr:['158',4,H]};
 const seg=(k,f)=>{const[,z,c]=d[k];return c.map((_,i)=>`<i class="${i+1<z?'lo':i+1==z?'on':''}" style="${f?f(i,c.length):''}">${f!==0&&i+1==z?'Z'+z:''}</i>`).join('')};
@@ -60,6 +60,7 @@ const g=(l,v)=>`<div><div class=l>${l}</div><div class=v>${v}</div></div>`;
 const T2=r('pw','POTENCIA','W')+r('hr','PULSO','PPM')+`<div class=g>${g('VELOCIDAD','31,4')}${g('MEDIA','27,8')}${g('DISTANCIA','42,6')}${g('ASCENSO','1184')}</div>`;
 const T3=`<div class=w ${c('pw')}><div class=l><span>Potencia</span><span>W</span></div><div class=v>312</div><div class=p>${seg('pw')}</div></div><div class=h ${c('hr')}><div class=l>Pulso</div><div class=v>158</div><div class=p>${seg('hr')}</div></div><div class=sp><div class=l><span>Velocidad</span></div><div class=v>31,4</div><hr><div class=a><span class=l>Media</span>27,8</div></div><div class=d><div class=l><span>Distancia</span></div><div class=v>42,6</div></div><div class=d><div class=l><span>Ascenso</span></div><div class=v>1184</div></div>`;
 let o='<h2>1 · Cabina<small>Manda la velocidad, esfuerzo a los lados</small></h2><h2>2 · Cartel<small>Mandan potencia y pulso</small></h2><h2>3 · Tarjetas<small>Manda la potencia, el resto agrupado</small></h2>';
-for(const n of['','n'])[T1,T2,T3].forEach((t,i)=>o+=`<div class="s t${i+1} ${n}">${t}</div>`);
+const bar='<div class=bar><b>68%</b>18:50</div>',bts='<div class=bt><svg viewBox="0 0 30 30" fill=none stroke=#000 stroke-width=3><path d="M26 15H5M15 5 5 15l10 10"/></svg></div><div class=bt><svg viewBox="0 0 30 30"><path d="M8 5v20l15-10z"/></svg></div>';
+for(const n of['','n'])[T1,T2,T3].forEach((t,i)=>o+=`<div class="k ${n}">${bar}<div class="s t${i+1} ${n}">${t}</div>${bts}</div>`);
 document.body.innerHTML=o;
 </script></body></html>

@@ -1,0 +1,23 @@
+/* Medidas tomadas de capturas del Karoo 3 (480x800):
+   barra superior 0-60, campo 60-701 (480x641), franja de botones 701-800.
+   Los botones (101x101, desde y=683) pisan los ultimos 18 px del campo en las esquinas. */
+.k{width:480px;height:800px;position:relative;background:#ddd;color:#000;overflow:hidden}.k.n{background:#484848;color:#fff}
+.k .bar{position:absolute;right:9px;top:4px;font:52px/54px Bar;display:flex;gap:14px;align-items:center}.k .bar b{font-size:38px}
+.k .s{position:absolute;left:1px;top:60px;width:478px;height:641px;border-radius:18px;border:1px solid #777}
+.k .bt{position:absolute;top:683px;width:101px;height:101px;background:#a0b4be;border-radius:0 51px 51px 0;left:0}.k .bt+.bt{left:auto;right:0;background:#ffe900;border-radius:51px 0 0 51px}
+.k .bt svg{position:absolute;left:29px;top:36px;width:30px;height:30px}.k .bt+.bt svg{left:44px}
+/* 1 */
+.t1 .top{height:172px;padding:12px 20px}.t1 .top .v{font-size:150px;margin-top:4px}
+.t1 .mid{height:304px}.t1 .m>div:last-child{padding-top:12px!important}.t1 .m .v{font-size:122px;margin:12px 0 18px}
+.t1 .z{font-size:68px}.t1 .bot{height:163px}.t1 .bot>div{padding:12px 20px}.t1 .bot .v{font-size:102px;margin-top:0;line-height:.98}
+/* 2 */
+.t2 .r{height:204px}.t2 .r .v{font-size:160px;line-height:140px;top:8px}.t2 .r .x{top:12px}
+.t2 .g{height:231px}.t2 .g>div{padding:7px 20px}.t2 .g .l{font-size:22px}.t2 .g .v{font-size:66px;line-height:70px}
+/* 3 */
+.t3{padding:7px;gap:7px;grid-template-rows:232px 212px 1fr}.t3>div{padding:9px 18px;border-radius:24px}.t3>div:nth-last-child(-n+2){padding-top:12px}
+.t3 .w .v{font-size:172px;line-height:124px}.t3 .h .v{line-height:92px;margin-top:8px}.t3 .p{bottom:11px;height:50px}.t3 .p i.on{height:50px;line-height:46px}
+.t3 .sp .v{line-height:80px;margin-top:8px}.t3 .sp hr{margin:9px 0 10px}.t3 .d .v{line-height:88px;margin-top:4px}
+/* sitio para la coma decimal */
+.t1 .top{height:180px}.t1 .top .v{font-size:138px;margin-top:0}.t1 .mid{height:298px}.t1 .bot{height:161px}
+.t2 .g{grid-template-rows:118px 1fr}.t2 .r{height:202px}.t2 .g{height:235px}.t2 .g>div{padding-top:5px}
+.t3 .sp .v{font-size:100px;line-height:74px;margin-top:4px}.t3 .sp hr{margin:19px 0 9px}.t3 .sp .a{font-size:58px;line-height:44px}
