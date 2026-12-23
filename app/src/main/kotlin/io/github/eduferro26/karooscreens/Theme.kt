@@ -1,6 +1,6 @@
 package io.github.eduferro26.karooscreens
 
-/** Tema "Tarjetas azul". Cambiar los colores de todas las pantallas es cambiar esto. */
+/** Tema de tarjetas sobre el gris de fondo del Karoo (medido en capturas). Cambiar los colores de todas las pantallas es cambiar esto. */
 data class Theme(
     val background: Int,
     val card: Int,
@@ -12,7 +12,7 @@ data class Theme(
 ) {
     companion object {
         val DAY = Theme(rgb(0xDDDDDD), rgb(0xFFFFFF), rgb(0x071D3A), rgb(0x38506E), rgb(0xC8D3E0), null)
-        val NIGHT = Theme(rgb(0x484848), rgb(0x122A4A), rgb(0xFFFFFF), rgb(0xA9C2E2), rgb(0x36506F), rgb(0xFFFFFF))
+        val NIGHT = Theme(rgb(0x484848), rgb(0x000000), rgb(0xFFFFFF), rgb(0xA9C2E2), rgb(0x3A4656), rgb(0xFFFFFF))
 
         private val ZONES = listOf(0x0B816B, 0x0B810B, 0xCAA315, 0xCA6A15, 0xB10E40, 0x5731A4, 0x484154).map(::rgb)
         private val DARK_TEXT_ZONES = setOf(2, 3)
