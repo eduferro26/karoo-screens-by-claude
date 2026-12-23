@@ -7,5 +7,5 @@
     "latestVersionCode": 1,
     "developer": "eduferro26",
     "description": "Pantallas completas para el Karoo con un estilo propio.",
-    "releaseNotes": "Corrige la instalación, que se quedaba colgada."
+    "releaseNotes": "La app muestra la versión instalada y cómo añadir la pantalla."
 }
