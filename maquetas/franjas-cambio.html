@@ -1,0 +1,40 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><title>Franjas: cambio</title>
+<style>
+@font-face{font-family:Bar;src:url(fuentes/barlow-condensed-latin-600-normal.woff2)}
+@font-face{font-family:B;src:url(fuentes/barlow-semi-condensed-latin-600-normal.woff2)}
+*{box-sizing:border-box;margin:0;font-weight:400}
+body{background:#aab0b6;width:1140px;padding:40px 60px;display:grid;grid-template-columns:480px 480px;gap:20px 60px}
+h2{font:40px/1.1 Bar}
+</style><link rel="stylesheet" href="marco.css"><style>
+.k .s{left:0;width:480px;border:0;border-radius:0;font-family:B;background:#fff;color:#0b0b0b;--mut:#565656;--ln:#9a9a9a;--off:#c4c4c4;--act:#0b62d6;--ok:#0b810b;font-variant-numeric:tabular-nums}
+.k .s.n{background:#000;color:#f2f2f2;--mut:#a8a8a8;--ln:#5c5c5c;--off:#4a4a4a;--act:#5aa9ff;--ok:#2fae2f}
+.s *{position:absolute;white-space:nowrap;line-height:1}
+.l{color:var(--mut);font-size:27px}.hr{left:18px;right:18px;border-top:2px dotted var(--ln)}
+.lad{left:18px;right:18px;height:58px}.lad i{top:11px;height:22px;transform:skewX(-14deg)}.lad i.on{top:0;height:44px}
+.n .lad i.on{box-shadow:0 0 0 2px #fff}
+.lad b{top:3px;font-size:38px;width:100%;text-align:center;left:0;transform:skewX(14deg)}
+.lad u{top:47px;width:0;height:0;border:9px solid transparent;border-top:0;border-bottom:11px solid currentColor;margin-left:-9px}
+</style><body><script>
+const Z=['#0b816b','#0b810b','#caa315','#ca6a15','#b10e40','#5731a4','#484154'],ZT=['#fff','#fff','#000','#000','#fff','#fff','#fff'];
+const t=(c,s,x)=>`<div class="${c}" style="${s}">${x}</div>`;
+const lad=(n,z,f,y)=>{const W=444,g=5,big=n>5?96:118,u=(W-big-g*(n-1))/(n-1);let x=0,o='';for(let i=1;i<=n;i++){const w=i==z?big:u;o+=`<i class="${i==z?'on':''}" style="left:${x}px;width:${w}px;background:${Z[i-1]}">${i==z?`<b style="color:${ZT[i-1]}">Z${i}</b>`:''}</i>`;if(i==z)o+=`<u style="left:${x+w*f}px"></u>`;x+=w+g}return `<div class=lad style="top:${y}px">${o}</div>`};
+const cell=(x,y,l,v,u)=>t('l',`left:${x}px;top:${y}px`,l)+`<div style="left:${x-3}px;top:${y+24}px;font-size:74px;letter-spacing:-.02em">${v}<span class=l style="position:static;font-size:27px;margin-left:7px;letter-spacing:0">${u}</span></div>`;
+const seg=(x,y,w,h,c)=>`<div style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;background:${c};transform:skewX(-14deg)"></div>`;
+const bat=(n,y)=>[0,1,2,3,4].map(i=>seg(306+i*27,y,23,22,i<n?'var(--ok)':'var(--off)')).join('');
+const gears=(f,nf,r,nr,y,h)=>{const w=24,g=5;let o='',bar=(x,k,on)=>`<div style="left:${x}px;top:${y+h-k}px;width:${w}px;height:${k}px;background:${on?'var(--act)':'var(--off)'}"></div>`;
+for(let i=1;i<=nf;i++)o+=bar(18+(i-1)*(w+g),h*(nf==1?1:.7+.3*(i-1)/(nf-1)),i==f);
+for(let i=1;i<=nr;i++)o+=bar(462-w-(nr-i)*(w+g),h*(1-.7*(i-1)/(nr-1)),i==r);return o};
+const bal=(l,y)=>{const d=Math.max(-10,Math.min(10,50-l)),w=Math.abs(d)*22.2;return seg(18,y,444,22,'var(--off)')+seg(d>0?240:240-w,y,w,22,'var(--act)')+`<div style="left:238px;top:${y-7}px;width:4px;height:36px;background:currentColor"></div>`};
+const T=t('l','left:18px;top:12px','Marcha')+t('','left:15px;top:32px;font-size:100px;letter-spacing:-.02em','50<span style="position:static;font-size:60px;margin:0 8px;color:var(--mut)">×</span>17')
++t('l','left:304px;top:12px','Batería')+bat(4,50)+t('','left:304px;top:82px;font-size:36px','Buena')
++gears(2,2,7,12,146,88)+t('hr','top:246px','')
++t('','left:14px;top:246px;font-size:120px;letter-spacing:-.02em','88')+t('l','left:148px;top:318px','rpm')
++t('','right:92px;top:260px;font-size:42px','84')+t('l','left:396px;top:273px','MEDIA')+t('','right:92px;top:307px;font-size:42px','112')+t('l','left:396px;top:320px','MÁX')
++t('hr','top:368px','')
++t('l','left:18px;top:376px','Izquierda')+t('l','right:18px;top:376px','Derecha')+t('l','left:0;right:0;text-align:center;top:376px','<span style="position:static;color:#ca6a15">3s</span>')
++t('','left:16px;top:400px;font-size:64px','48<span class=l style="position:static;margin-left:5px">%</span>')+t('','right:18px;top:400px;font-size:64px','52<span class=l style="position:static;margin-left:5px">%</span>')
++bal(48,472)+t('hr','top:510px','')
++cell(18,515,'Intensidad','0,82','IF')+cell(256,515,'Carga','96','TSS');
+const bar='<div class=bar><b>68%</b>18:50</div>',bts='<div class=bt><svg viewBox="0 0 30 30" fill=none stroke=#000 stroke-width=3><path d="M26 15H5M15 5 5 15l10 10"/></svg></div><div class=bt><svg viewBox="0 0 30 30"><path d="M8 5v20l15-10z"/></svg></div>';
+document.body.innerHTML='<h2>Noche</h2><h2>Día</h2>'+['n',''].map(n=>`<div class="k ${n}">${bar}<div class="s ${n}">${T}</div>${bts}</div>`).join('');
+</script></body></html>
