@@ -1,5 +1,8 @@
 package io.github.eduferro26.karooscreens
 
+import io.hammerhead.karooext.models.DataPoint
+import io.hammerhead.karooext.models.DataType
+import io.hammerhead.karooext.models.StreamState
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Test
@@ -41,5 +44,24 @@ class FormatTest {
     @Test
     fun `por debajo de la primera zona cuenta como Z1`() {
         assertEquals(0, Format.zone(40.0, listOf(60, 141, 158)))
+    }
+
+    @Test
+    fun `posicion dentro de la zona`() {
+        val limits = listOf(0, 100, 200)
+        assertEquals(0f, Format.zoneProgress(100.0, limits))
+        assertEquals(0.5f, Format.zoneProgress(150.0, limits))
+        assertEquals(0.5f, Format.zoneProgress(250.0, limits))
+        assertEquals(1f, Format.zoneProgress(900.0, limits))
+        assertEquals(0f, Format.zoneProgress(150.0, emptyList()))
+    }
+
+    @Test
+    fun `lee cada campo de un dato con varios valores`() {
+        val values = mapOf(DataType.Field.SHIFTING_FRONT_GEAR to 2.0, DataType.Field.SHIFTING_REAR_GEAR to 7.0)
+        val state = StreamState.Streaming(DataPoint(DataType.Type.SHIFTING_GEARS, values))
+        assertEquals(Reading.Value(7.0), state.toReading(Metric.REAR_GEAR.field))
+        assertEquals(Reading.None, state.toReading(Metric.REAR_TEETH.field))
+        assertEquals(Reading.Searching, StreamState.Searching.toReading(null))
     }
 }

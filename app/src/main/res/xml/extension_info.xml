@@ -10,4 +10,18 @@
         description="@string/screen_basic_desc"
         graphical="true"
         icon="@drawable/ic_screens" />
+
+    <DataType
+        typeId="franjas"
+        displayName="@string/screen_bands"
+        description="@string/screen_bands_desc"
+        graphical="true"
+        icon="@drawable/ic_screens" />
+
+    <DataType
+        typeId="franjas-cambio"
+        displayName="@string/screen_bands_gears"
+        description="@string/screen_bands_gears_desc"
+        graphical="true"
+        icon="@drawable/ic_screens" />
 </ExtensionInfo>

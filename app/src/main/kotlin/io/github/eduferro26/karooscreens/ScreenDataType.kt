@@ -44,9 +44,8 @@ class ScreenDataType(
             while (isActive) {
                 val next = state.value to isNight(context)
                 if (next != drawn) {
-                    val theme = if (next.second) Theme.NIGHT else Theme.DAY
                     val views = RemoteViews(context.packageName, R.layout.screen)
-                    views.setImageViewBitmap(R.id.screen, renderer.render(screen, next.first, theme, width, height))
+                    views.setImageViewBitmap(R.id.screen, renderer.render(screen, next.first, next.second, width, height))
                     emitter.updateView(views)
                     drawn = next
                 }
@@ -61,10 +60,10 @@ class ScreenDataType(
 
     private fun subscribe(state: MutableStateFlow<RideState>): List<String> {
         val streams =
-            screen.metrics.map { metric ->
-                karoo.addConsumer(OnStreamState.StartStreaming(metric.dataTypeId)) { event: OnStreamState ->
-                    val reading = event.state.toReading()
-                    state.update { it.copy(readings = it.readings + (metric to reading)) }
+            screen.metrics.groupBy { it.dataTypeId }.map { (dataTypeId, metrics) ->
+                karoo.addConsumer(OnStreamState.StartStreaming(dataTypeId)) { event: OnStreamState ->
+                    val readings = metrics.associateWith { event.state.toReading(it.field) }
+                    state.update { it.copy(readings = it.readings + readings) }
                 }
             }
         val profile =
@@ -85,9 +84,9 @@ class ScreenDataType(
     }
 }
 
-private fun StreamState.toReading(): Reading =
+internal fun StreamState.toReading(field: String?): Reading =
     when (this) {
-        is StreamState.Streaming -> dataPoint.singleValue?.let { Reading.Value(it) } ?: Reading.None
+        is StreamState.Streaming -> (if (field == null) dataPoint.singleValue else dataPoint.values[field])?.let { Reading.Value(it) } ?: Reading.None
         StreamState.Searching -> Reading.Searching
         else -> Reading.None
     }

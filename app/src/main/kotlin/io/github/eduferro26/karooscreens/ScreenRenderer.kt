@@ -9,7 +9,7 @@ import java.util.Locale
 import kotlin.math.min
 
 /**
- * Dibuja una [Screen] con el tema de tarjetas.
+ * Dibuja una [Screen]. Aquí está el tema de tarjetas; el de franjas, en [BandPainter].
  *
  * Las medidas están en píxeles del Karoo 3, donde el hueco del campo es de 480x641. Si el Karoo
  * da otro tamaño, todo se escala.
@@ -21,20 +21,24 @@ class ScreenRenderer(
     private val stroke = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.STROKE }
     private val text = Paint(Paint.ANTI_ALIAS_FLAG).apply { typeface = context.resources.getFont(R.font.tarjetas) }
 
+    private val bands = BandPainter(context)
+
     fun render(
         screen: Screen,
         state: RideState,
-        theme: Theme,
+        night: Boolean,
         width: Int,
         height: Int,
     ): Bitmap {
         // RGB_565 ocupa la mitad: la imagen viaja a la app del Karoo una vez por segundo.
         val bitmap = Bitmap.createBitmap(width, height, Bitmap.Config.RGB_565)
         val canvas = Canvas(bitmap)
-        canvas.drawColor(theme.background)
         val scale = min(width / REF_WIDTH, height / REF_HEIGHT)
         canvas.scale(scale, scale)
-        Frame(canvas, state, theme).draw(screen, width / scale, height / scale)
+        when (screen) {
+            is CardScreen -> Frame(canvas, state, if (night) Theme.NIGHT else Theme.DAY).draw(screen, width / scale, height / scale)
+            is BandScreen -> bands.draw(canvas, screen, state, if (night) BandTheme.NIGHT else BandTheme.DAY, width / scale)
+        }
         return bitmap
     }
 
@@ -44,10 +48,11 @@ class ScreenRenderer(
         private val theme: Theme,
     ) {
         fun draw(
-            screen: Screen,
+            screen: CardScreen,
             width: Float,
             height: Float,
         ) {
+            canvas.drawColor(theme.background)
             val rowsHeight = height - 2 * GAP - GAP * (screen.rows.size - 1)
             val totalWeight = screen.rows.map { it.weight }.sum()
             var top = GAP

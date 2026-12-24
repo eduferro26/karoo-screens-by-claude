@@ -3,6 +3,10 @@
     <string name="app_name">Karoo Screens</string>
     <string name="screen_basic">Pantalla básica</string>
     <string name="screen_basic_desc">Potencia, pulso, velocidad, media, distancia y ascenso. Úsala sola en una página, a pantalla completa.</string>
+    <string name="screen_bands">Franjas</string>
+    <string name="screen_bands_desc">Potencia y pulso con media, máximo y zonas; velocidad, media, distancia y ascenso. Úsala sola en una página, a pantalla completa.</string>
+    <string name="screen_bands_gears">Franjas cambio</string>
+    <string name="screen_bands_gears_desc">IF, TSS, equilibrio, cadencia, marcha y batería del cambio. Úsala sola en una página, a pantalla completa.</string>
 
     <string name="power">Potencia</string>
     <string name="heart_rate">Pulso</string>
@@ -10,9 +14,24 @@
     <string name="average">Media</string>
     <string name="distance">Distancia</string>
     <string name="ascent">Ascenso</string>
+    <string name="max">Máx</string>
+    <string name="cadence">Cadencia</string>
+    <string name="intensity">Intensidad</string>
+    <string name="load">Carga</string>
+    <string name="left">Izquierda</string>
+    <string name="right">Derecha</string>
+    <string name="gear">Marcha</string>
+    <string name="battery">Batería</string>
+    <string-array name="battery_levels">
+        <item>Llena</item>
+        <item>Buena</item>
+        <item>Normal</item>
+        <item>Baja</item>
+        <item>Crítica</item>
+    </string-array>
     <string name="searching">Buscando…</string>
 
     <string name="about_version">Versión %1$s</string>
-    <string name="about_steps">1. Edita un perfil y añade una página con un solo campo.\n\n2. Elige Karoo Screens y después Pantalla básica.</string>
+    <string name="about_steps">1. Edita un perfil y añade una página con un solo campo.\n\n2. Elige Karoo Screens y después la pantalla que quieras.</string>
     <string name="back">Volver</string>
 </resources>
