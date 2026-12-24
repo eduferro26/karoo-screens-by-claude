@@ -1,0 +1,31 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><title>Franjas</title>
+<style>
+@font-face{font-family:Bar;src:url(fuentes/barlow-condensed-latin-600-normal.woff2)}
+@font-face{font-family:B;src:url(fuentes/barlow-semi-condensed-latin-600-normal.woff2)}
+*{box-sizing:border-box;margin:0;font-weight:400}
+body{background:#aab0b6;width:1140px;padding:40px 60px;display:grid;grid-template-columns:480px 480px;gap:20px 60px}
+h2{font:40px/1.1 Bar}
+</style><link rel="stylesheet" href="marco.css"><style>
+.k .s{left:0;width:480px;border:0;border-radius:0;font-family:B;background:#fff;color:#0b0b0b;--mut:#565656;--ln:#9a9a9a;font-variant-numeric:tabular-nums}
+.k .s.n{background:#000;color:#f2f2f2;--mut:#a8a8a8;--ln:#5c5c5c}
+.s *{position:absolute;white-space:nowrap;line-height:1}
+.l{color:var(--mut);font-size:27px}.hr{left:18px;right:18px;border-top:2px dotted var(--ln)}
+.lad{left:18px;right:18px;height:58px}.lad i{top:11px;height:22px;transform:skewX(-14deg)}.lad i.on{top:0;height:44px}
+.n .lad i.on{box-shadow:0 0 0 2px #fff}
+.lad b{top:3px;font-size:38px;width:100%;text-align:center;left:0;transform:skewX(14deg)}
+.lad u{top:47px;width:0;height:0;border:9px solid transparent;border-top:0;border-bottom:11px solid currentColor;margin-left:-9px}
+</style><body><script>
+const Z=['#0b816b','#0b810b','#caa315','#ca6a15','#b10e40','#5731a4','#484154'],ZT=['#fff','#fff','#000','#000','#fff','#fff','#fff'];
+const t=(c,s,x)=>`<div class="${c}" style="${s}">${x}</div>`;
+const lad=(n,z,f,y)=>{const W=444,g=5,big=n>5?96:118,u=(W-big-g*(n-1))/(n-1);let x=0,o='';for(let i=1;i<=n;i++){const w=i==z?big:u;o+=`<i class="${i==z?'on':''}" style="left:${x}px;width:${w}px;background:${Z[i-1]}">${i==z?`<b style="color:${ZT[i-1]}">Z${i}</b>`:''}</i>`;if(i==z)o+=`<u style="left:${x+w*f}px"></u>`;x+=w+g}return `<div class=lad style="top:${y}px">${o}</div>`};
+const cell=(x,y,l,v,u)=>t('l',`left:${x}px;top:${y}px`,l)+`<div style="left:${x-3}px;top:${y+24}px;font-size:74px;letter-spacing:-.02em">${v}<span class=l style="position:static;font-size:27px;margin-left:7px;letter-spacing:0">${u}</span></div>`;
+const T=t('l','left:18px;top:12px','MEDIA')+t('','left:18px;top:38px;font-size:52px','238')+t('l','right:18px;top:12px','MÁX')+t('','right:18px;top:38px;font-size:52px','416')
++t('l','left:0;right:0;text-align:center;top:12px','<span style="position:static;color:#ca6a15">3s</span> W')+t('','left:0;right:0;text-align:center;top:34px;font-size:140px;letter-spacing:-.02em','312')
++lad(7,6,.15,164)+t('hr','top:226px','')
++t('','left:14px;top:226px;font-size:120px;letter-spacing:-.02em','176')+t('l','left:206px;top:298px','ppm')
++t('','right:92px;top:240px;font-size:42px','136')+t('l','left:396px;top:253px','MEDIA')+t('','right:92px;top:287px;font-size:42px','182')+t('l','left:396px;top:300px','MÁX')
++lad(5,4,.33,338)+t('hr','top:400px','')
++cell(18,405,'Velocidad','31,4','km/h')+cell(256,405,'Media','27,8','km/h')+t('hr','top:510px','')+cell(18,515,'Distancia','42,6','km')+cell(256,515,'Ascenso','1184','m');
+const bar='<div class=bar><b>68%</b>18:50</div>',bts='<div class=bt><svg viewBox="0 0 30 30" fill=none stroke=#000 stroke-width=3><path d="M26 15H5M15 5 5 15l10 10"/></svg></div><div class=bt><svg viewBox="0 0 30 30"><path d="M8 5v20l15-10z"/></svg></div>';
+document.body.innerHTML='<h2>Noche</h2><h2>Día</h2>'+['n',''].map(n=>`<div class="k ${n}">${bar}<div class="s ${n}">${T}</div>${bts}</div>`).join('');
+</script></body></html>
