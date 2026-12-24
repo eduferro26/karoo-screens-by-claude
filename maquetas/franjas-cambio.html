@@ -25,16 +25,15 @@ const gears=(f,nf,r,nr,y,h)=>{const w=24,g=5;let o='',bar=(x,k,on)=>`<div style=
 for(let i=1;i<=nf;i++)o+=bar(18+(i-1)*(w+g),h*(nf==1?1:.7+.3*(i-1)/(nf-1)),i==f);
 for(let i=1;i<=nr;i++)o+=bar(462-w-(nr-i)*(w+g),h*(1-.7*(i-1)/(nr-1)),i==r);return o};
 const bal=(l,y)=>{const d=Math.max(-10,Math.min(10,50-l)),w=Math.abs(d)*22.2;return seg(18,y,444,22,'var(--off)')+seg(d>0?240:240-w,y,w,22,'var(--act)')+`<div style="left:238px;top:${y-7}px;width:4px;height:36px;background:currentColor"></div>`};
-const T=t('l','left:18px;top:12px','Marcha')+t('','left:15px;top:32px;font-size:100px;letter-spacing:-.02em','50<span style="position:static;font-size:60px;margin:0 8px;color:var(--mut)">×</span>17')
-+t('l','left:304px;top:12px','Batería')+bat(4,50)+t('','left:304px;top:82px;font-size:36px','Buena')
-+gears(2,2,7,12,146,88)+t('hr','top:246px','')
-+t('','left:14px;top:246px;font-size:120px;letter-spacing:-.02em','88')+t('l','left:148px;top:318px','rpm')
-+t('','right:92px;top:260px;font-size:42px','84')+t('l','left:396px;top:273px','MEDIA')+t('','right:92px;top:307px;font-size:42px','112')+t('l','left:396px;top:320px','MÁX')
-+t('hr','top:368px','')
-+t('l','left:18px;top:376px','Izquierda')+t('l','right:18px;top:376px','Derecha')+t('l','left:0;right:0;text-align:center;top:376px','<span style="position:static;color:#ca6a15">3s</span>')
+const T=t('','left:0;width:480px;top:-507px',cell(18,515,'Intensidad','0,82','IF')+cell(256,515,'Carga','96','TSS'))+t('hr','top:112px','')
++t('','left:0;width:480px;top:-256px',t('l','left:18px;top:376px','Izquierda')+t('l','right:18px;top:376px','Derecha')+t('l','left:0;right:0;text-align:center;top:376px','<span style="position:static;color:#ca6a15">3s</span>')
 +t('','left:16px;top:400px;font-size:64px','48<span class=l style="position:static;margin-left:5px">%</span>')+t('','right:18px;top:400px;font-size:64px','52<span class=l style="position:static;margin-left:5px">%</span>')
-+bal(48,472)+t('hr','top:510px','')
-+cell(18,515,'Intensidad','0,82','IF')+cell(256,515,'Carga','96','TSS');
++bal(48,472))+t('hr','top:254px','')
++t('','left:0;width:480px;top:8px',t('','left:14px;top:246px;font-size:120px;letter-spacing:-.02em','88')+t('l','left:148px;top:318px','rpm')
++t('','right:92px;top:260px;font-size:42px','84')+t('l','left:396px;top:273px','MEDIA')+t('','right:92px;top:307px;font-size:42px','112')+t('l','left:396px;top:320px','MÁX'))+t('hr','top:376px','')
++t('','left:0;width:480px;top:374px',t('l','left:18px;top:12px','Marcha')+t('','left:15px;top:32px;font-size:100px;letter-spacing:-.02em','50<span style="position:static;font-size:60px;margin:0 8px;color:var(--mut)">×</span>17')
++t('l','left:304px;top:12px','Batería')+bat(4,50)+t('','left:304px;top:82px;font-size:36px','Buena')
++gears(2,2,7,12,146,88));
 const bar='<div class=bar><b>68%</b>18:50</div>',bts='<div class=bt><svg viewBox="0 0 30 30" fill=none stroke=#000 stroke-width=3><path d="M26 15H5M15 5 5 15l10 10"/></svg></div><div class=bt><svg viewBox="0 0 30 30"><path d="M8 5v20l15-10z"/></svg></div>';
 document.body.innerHTML='<h2>Noche</h2><h2>Día</h2>'+['n',''].map(n=>`<div class="k ${n}">${bar}<div class="s ${n}">${T}</div>${bts}</div>`).join('');
 </script></body></html>
