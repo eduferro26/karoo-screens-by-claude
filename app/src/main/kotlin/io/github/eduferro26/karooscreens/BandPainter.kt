@@ -72,22 +72,23 @@ class BandPainter(
             }
 
         private fun main(band: Band.Main) {
-            label(name(band.average).uppercase(), MARGIN, 36f)
-            write(value(band.average), MARGIN, 85f, 52f)
-            label(name(band.max).uppercase(), right, 36f, Paint.Align.RIGHT)
-            write(value(band.max), right, 85f, 52f, Paint.Align.RIGHT)
-            val unit = " " + Format.unit(band.metric.kind, state.profile)
-            val left = width / 2 - (measure("3s", LABEL) + measure(unit, LABEL)) / 2
-            write("3s", left, 36f, LABEL, color = BandTheme.WARNING)
-            label(unit, left + measure("3s", LABEL), 36f)
+            label(name(band.average).uppercase(), MARGIN, 32f)
+            write(value(band.average), MARGIN, 80f, 52f)
+            label(name(band.max).uppercase(), right, 32f, Paint.Align.RIGHT)
+            write(value(band.max), right, 80f, 52f, Paint.Align.RIGHT)
+            val smoothing = if (band.metric == Metric.POWER_3S) "3s " else ""
+            val unit = Format.unit(band.metric.kind, state.profile)
+            val left = width / 2 - (measure(smoothing, LABEL) + measure(unit, LABEL)) / 2
+            write(smoothing, left, 32f, LABEL, color = BandTheme.WARNING)
+            label(unit, left + measure(smoothing, LABEL), 32f)
             val room = width - 2 * 132f
             if (state[band.metric] is Reading.Searching) {
-                searching(width / 2, 135f, room, Paint.Align.CENTER)
+                searching(width / 2, 118f, room, Paint.Align.CENTER)
             } else {
                 val number = value(band.metric)
-                write(number, width / 2, 160f, fit(number, room, 140f), Paint.Align.CENTER)
+                write(number, width / 2, 135f, fit(number, room, 126f), Paint.Align.CENTER)
             }
-            ladder(band.metric, 164f)
+            ladder(band.metric, 139f)
         }
 
         private fun wide(band: Band.Wide) {
@@ -103,7 +104,6 @@ class BandPainter(
                 write(number, MARGIN - 4f, 108f, 120f)
                 label(Format.unit(band.metric.kind, state.profile), MARGIN + measure(number, 120f) + 10f, 96f)
             }
-            if (band.zoned) ladder(band.metric, 112f)
         }
 
         private fun cell(

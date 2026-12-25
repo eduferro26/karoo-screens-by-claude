@@ -18,11 +18,10 @@ data class Row(val weight: Float, val cards: List<Card>)
 /** Una franja horizontal del tema Franjas. [height] está en píxeles del Karoo 3. */
 sealed class Band(val height: Float, val metrics: List<Metric>) {
     /** Dato protagonista centrado, con media y máximo a los lados y la barra de zonas. */
-    data class Main(val metric: Metric, val average: Metric, val max: Metric) : Band(226f, listOf(metric, average, max))
+    data class Main(val metric: Metric, val average: Metric, val max: Metric) : Band(200f, listOf(metric, average, max))
 
-    /** Dato grande a la izquierda, con media y máximo a la derecha. Lleva barra de zonas si [zoned]. */
-    data class Wide(val metric: Metric, val average: Metric, val max: Metric, val zoned: Boolean) :
-        Band(if (zoned) 174f else 122f, listOf(metric, average, max))
+    /** Dato grande a la izquierda, con media y máximo a la derecha. */
+    data class Wide(val metric: Metric, val average: Metric, val max: Metric) : Band(122f, listOf(metric, average, max))
 
     data class Pair(val left: Metric, val right: Metric) : Band(110f, listOf(left, right))
 
@@ -86,7 +85,7 @@ object Screens {
             bands =
                 listOf(
                     Band.Main(Metric.POWER_3S, Metric.AVERAGE_POWER, Metric.MAX_POWER),
-                    Band.Wide(Metric.HEART_RATE, Metric.AVERAGE_HEART_RATE, Metric.MAX_HEART_RATE, zoned = true),
+                    Band.Main(Metric.HEART_RATE, Metric.AVERAGE_HEART_RATE, Metric.MAX_HEART_RATE),
                     Band.Pair(Metric.SPEED, Metric.AVERAGE_SPEED),
                     Band.Pair(Metric.DISTANCE, Metric.ASCENT),
                 ),
@@ -99,7 +98,7 @@ object Screens {
                 listOf(
                     Band.Pair(Metric.INTENSITY_FACTOR, Metric.TRAINING_LOAD),
                     Band.Balance,
-                    Band.Wide(Metric.CADENCE, Metric.AVERAGE_CADENCE, Metric.MAX_CADENCE, zoned = false),
+                    Band.Wide(Metric.CADENCE, Metric.AVERAGE_CADENCE, Metric.MAX_CADENCE),
                     Band.Gears,
                 ),
         )
