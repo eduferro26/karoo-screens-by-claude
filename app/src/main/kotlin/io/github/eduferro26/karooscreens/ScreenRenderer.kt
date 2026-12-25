@@ -3,13 +3,16 @@ package io.github.eduferro26.karooscreens
 import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.Canvas
+import android.graphics.DashPathEffect
 import android.graphics.Paint
-import android.graphics.RectF
+import android.graphics.Path
 import java.util.Locale
+import kotlin.math.abs
 import kotlin.math.min
+import kotlin.math.roundToInt
 
 /**
- * Dibuja una [Screen]. Aquí está el tema de tarjetas; el de franjas, en [BandPainter].
+ * Dibuja una [Screen]: fondo liso y franjas separadas por líneas de puntos.
  *
  * Las medidas están en píxeles del Karoo 3, donde el hueco del campo es de 480x641. Si el Karoo
  * da otro tamaño, todo se escala.
@@ -18,10 +21,23 @@ class ScreenRenderer(
     private val context: Context,
 ) {
     private val fill = Paint(Paint.ANTI_ALIAS_FLAG)
-    private val stroke = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.STROKE }
-    private val text = Paint(Paint.ANTI_ALIAS_FLAG).apply { typeface = context.resources.getFont(R.font.tarjetas) }
-
-    private val bands = BandPainter(context)
+    private val outline =
+        Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            style = Paint.Style.STROKE
+            strokeWidth = 3f
+        }
+    private val dots =
+        Paint().apply {
+            style = Paint.Style.STROKE
+            strokeWidth = 2f
+            pathEffect = DashPathEffect(floatArrayOf(2f, 2f), 0f)
+        }
+    private val text =
+        Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            typeface = context.resources.getFont(R.font.franjas)
+            // Cifras del mismo ancho, para que los números no bailen.
+            fontFeatureSettings = "tnum"
+        }
 
     fun render(
         screen: Screen,
@@ -35,9 +51,15 @@ class ScreenRenderer(
         val canvas = Canvas(bitmap)
         val scale = min(width / REF_WIDTH, height / REF_HEIGHT)
         canvas.scale(scale, scale)
-        when (screen) {
-            is CardScreen -> Frame(canvas, state, if (night) Theme.NIGHT else Theme.DAY).draw(screen, width / scale, height / scale)
-            is BandScreen -> bands.draw(canvas, screen, state, if (night) BandTheme.NIGHT else BandTheme.DAY, width / scale)
+        val theme = if (night) Theme.NIGHT else Theme.DAY
+        canvas.drawColor(theme.background)
+        dots.color = theme.line
+        val right = width / scale
+        var top = 0f
+        screen.bands.forEachIndexed { index, band ->
+            if (index > 0) canvas.drawLine(MARGIN, top, right - MARGIN, top, dots)
+            Frame(canvas, state, theme, right, top).draw(band)
+            top += band.height
         }
         return bitmap
     }
@@ -46,186 +68,255 @@ class ScreenRenderer(
         private val canvas: Canvas,
         private val state: RideState,
         private val theme: Theme,
+        private val width: Float,
+        private val top: Float,
     ) {
-        fun draw(
-            screen: CardScreen,
+        private val right = width - MARGIN
+
+        fun draw(band: Band) =
+            when (band) {
+                is Band.Main -> main(band)
+                is Band.Wide -> wide(band)
+                is Band.Pair -> {
+                    cell(band.left, MARGIN, width / 2)
+                    cell(band.right, width / 2 + 16f, right)
+                }
+                Band.Balance -> balance()
+                Band.Gears -> gears()
+            }
+
+        private fun main(band: Band.Main) {
+            label(name(band.average).uppercase(), MARGIN, 32f)
+            write(value(band.average), MARGIN, 80f, 52f)
+            label(name(band.max).uppercase(), right, 32f, Paint.Align.RIGHT)
+            write(value(band.max), right, 80f, 52f, Paint.Align.RIGHT)
+            val smoothing = if (band.metric == Metric.POWER_3S) "3s " else ""
+            val unit = Format.unit(band.metric.kind, state.profile)
+            val left = width / 2 - (measure(smoothing, LABEL) + measure(unit, LABEL)) / 2
+            write(smoothing, left, 32f, LABEL, color = Theme.WARNING)
+            label(unit, left + measure(smoothing, LABEL), 32f)
+            val room = width - 2 * 132f
+            if (state[band.metric] is Reading.Searching) {
+                searching(width / 2, 118f, room, Paint.Align.CENTER)
+            } else {
+                val number = value(band.metric)
+                write(number, width / 2, 135f, fit(number, room, 126f), Paint.Align.CENTER)
+            }
+            ladder(band.metric, 139f)
+        }
+
+        private fun wide(band: Band.Wide) {
+            val sideLabels = width - 84f
+            listOf(band.average to 52f, band.max to 99f).forEach { (metric, baseline) ->
+                write(value(metric), sideLabels - 8f, baseline, 42f, Paint.Align.RIGHT)
+                label(name(metric).uppercase(), sideLabels, baseline)
+            }
+            if (state[band.metric] is Reading.Searching) {
+                searching(MARGIN, 80f, 250f)
+            } else {
+                val number = value(band.metric)
+                write(number, MARGIN - 4f, 108f, 120f)
+                label(Format.unit(band.metric.kind, state.profile), MARGIN + measure(number, 120f) + 10f, 96f)
+            }
+        }
+
+        private fun cell(
+            metric: Metric,
+            left: Float,
+            end: Float,
+        ) {
+            label(name(metric), left, 32f)
+            if (state[metric] is Reading.Searching) {
+                searching(left, 92f, end - left)
+                return
+            }
+            val number = value(metric)
+            val unit = Format.unit(metric.kind, state.profile)
+            val size = fit(number, end - left - measure(unit, LABEL) - 7f, 74f)
+            write(number, left - 3f, 95f, size)
+            label(unit, left - 3f + measure(number, size) + 7f, 95f)
+        }
+
+        private fun balance() {
+            val left = state.value(Metric.BALANCE_LEFT_3S)?.takeIf { it in 0.0..100.0 }
+            label(context.getString(R.string.left), MARGIN, 33f)
+            label(context.getString(R.string.right), right, 33f, Paint.Align.RIGHT)
+            write("3s", width / 2, 33f, LABEL, Paint.Align.CENTER, Theme.WARNING)
+            val percent = left?.roundToInt()
+            val unitWidth = measure("%", LABEL)
+            val leftText = percent?.toString() ?: Format.NO_VALUE
+            write(leftText, MARGIN - 2f, 90f, 64f)
+            label("%", MARGIN + measure(leftText, 64f) + 5f, 90f)
+            write(percent?.let { "${100 - it}" } ?: Format.NO_VALUE, right - unitWidth - 5f, 90f, 64f, Paint.Align.RIGHT)
+            label("%", right, 90f, Paint.Align.RIGHT)
+
+            slanted(MARGIN, 104f, right - MARGIN, SEGMENT, theme.off)
+            if (left != null) {
+                val shift = (50 - left).toFloat().coerceIn(-BALANCE_RANGE, BALANCE_RANGE) / BALANCE_RANGE * (right - MARGIN) / 2
+                slanted(min(width / 2, width / 2 + shift), 104f, abs(shift), SEGMENT, theme.active)
+            }
+            fill.color = theme.ink
+            canvas.drawRect(width / 2 - 2f, top + 97f, width / 2 + 2f, top + 133f, fill)
+        }
+
+        private fun gears() {
+            label(name(Metric.FRONT_GEAR), MARGIN, 34f)
+            val front = teeth(Metric.FRONT_TEETH, Metric.FRONT_GEAR)
+            val rear = teeth(Metric.REAR_TEETH, Metric.REAR_GEAR)
+            write(front, MARGIN - 3f, 120f, 100f)
+            var x = MARGIN - 3f + measure(front, 100f) + 8f
+            write("×", x, 120f, 60f, color = theme.muted)
+            x += measure("×", 60f) + 8f
+            write(rear, x, 120f, 100f)
+            battery(right - 158f)
+
+            bars(MARGIN, state.value(Metric.FRONT_GEAR), count(Metric.FRONT_GEARS, 2)) { 0.7f + 0.3f * it }
+            val sprockets = count(Metric.REAR_GEARS, 12)
+            val rearWidth = sprockets * (BAR + BAR_GAP) - BAR_GAP
+            bars(right - rearWidth, state.value(Metric.REAR_GEAR), sprockets) { 1f - 0.7f * it }
+        }
+
+        /** Los dientes si el cambio los da; si no, la posición. */
+        private fun teeth(
+            teeth: Metric,
+            gear: Metric,
+        ): String = value(if (state.value(teeth) != null) teeth else gear)
+
+        private fun count(
+            metric: Metric,
+            default: Int,
+        ): Int = state.value(metric)?.roundToInt()?.takeIf { it in 1..13 } ?: default
+
+        private fun bars(
+            left: Float,
+            active: Double?,
+            count: Int,
+            heightAt: (Float) -> Float,
+        ) {
+            repeat(count) { index ->
+                val x = left + index * (BAR + BAR_GAP)
+                val height = BARS_HEIGHT * heightAt(if (count == 1) 1f else index / (count - 1f))
+                fill.color = if (active?.roundToInt() == index + 1) theme.active else theme.off
+                canvas.drawRect(x, top + BARS_BOTTOM - height, x + BAR, top + BARS_BOTTOM, fill)
+            }
+        }
+
+        private fun battery(left: Float) {
+            val names = context.resources.getStringArray(R.array.battery_levels)
+            val status = state.value(Metric.SHIFTING_BATTERY)?.roundToInt()?.takeIf { it in names.indices }
+            val level = if (status == null) 0 else names.size - status
+            val color =
+                when (level) {
+                    1 -> Theme.CRITICAL
+                    2 -> Theme.WARNING
+                    else -> theme.good
+                }
+            label(name(Metric.SHIFTING_BATTERY), left, 34f)
+            names.indices.forEach { slanted(left + 2f + it * 27f, 48f, 23f, SEGMENT, if (it < level) color else theme.off) }
+            write(status?.let { names[it] } ?: Format.NO_VALUE, left, 112f, 36f)
+        }
+
+        private fun ladder(
+            metric: Metric,
+            y: Float,
+        ) {
+            val limits = state.profile.zones(metric.kind)
+            if (limits.isEmpty()) return
+            val value = state.value(metric)
+            val active = value?.let { Format.zone(it, limits) }
+            val big = if (active == null) 0f else if (limits.size > 5) 96f else 118f
+            val others = if (active == null) limits.size else (limits.size - 1).coerceAtLeast(1)
+            val small = (right - MARGIN - big - 5f * (limits.size - 1)) / others
+            var x = MARGIN
+            limits.indices.forEach { zone ->
+                if (zone != active) {
+                    slanted(x, y + 11f, small, SEGMENT, Theme.zoneColor(zone))
+                    x += small + 5f
+                    return@forEach
+                }
+                val shape = slanted(x, y, big, 44f, Theme.zoneColor(zone))
+                theme.zoneOutline?.let {
+                    outline.color = it
+                    canvas.drawPath(shape, outline)
+                }
+                text.textSkewX = -0.25f
+                write("Z${zone + 1}", x + big / 2, y + 36f, 38f, Paint.Align.CENTER, Theme.zoneTextColor(zone))
+                text.textSkewX = 0f
+                pointer(x + big * Format.zoneProgress(value, limits), y + 47f)
+                x += big + 5f
+            }
+        }
+
+        private fun pointer(
+            x: Float,
+            y: Float,
+        ) {
+            fill.color = theme.ink
+            val shape = Path()
+            shape.moveTo(x, top + y)
+            shape.lineTo(x + 9f, top + y + 11f)
+            shape.lineTo(x - 9f, top + y + 11f)
+            shape.close()
+            canvas.drawPath(shape, fill)
+        }
+
+        private fun slanted(
+            x: Float,
+            y: Float,
             width: Float,
             height: Float,
-        ) {
-            canvas.drawColor(theme.background)
-            val rowsHeight = height - 2 * GAP - GAP * (screen.rows.size - 1)
-            val totalWeight = screen.rows.map { it.weight }.sum()
-            var top = GAP
-            screen.rows.forEachIndexed { index, row ->
-                val rowHeight = rowsHeight * row.weight / totalWeight
-                val cardWidth = (width - GAP * (row.cards.size + 1)) / row.cards.size
-                // Los botones del Karoo pisan las esquinas inferiores.
-                val inset = if (index == screen.rows.lastIndex) BUTTON_INSET else BOTTOM_PADDING
-                row.cards.forEachIndexed { column, card ->
-                    val left = GAP + column * (cardWidth + GAP)
-                    card(card, RectF(left, top, left + cardWidth, top + rowHeight), inset)
-                }
-                top += rowHeight + GAP
-            }
+            color: Int,
+        ): Path {
+            val lean = height * SLANT / 2
+            val shape = Path()
+            shape.moveTo(x + lean, top + y)
+            shape.lineTo(x + width + lean, top + y)
+            shape.lineTo(x + width - lean, top + y + height)
+            shape.lineTo(x - lean, top + y + height)
+            shape.close()
+            fill.color = color
+            canvas.drawPath(shape, fill)
+            return shape
         }
 
-        private fun card(
-            card: Card,
-            box: RectF,
-            inset: Float,
-        ) {
-            fill.color = theme.card
-            canvas.drawRoundRect(box, CARD_RADIUS, CARD_RADIUS, fill)
-            val inner = RectF(box.left + PADDING, box.top + HEADER, box.right - PADDING, box.bottom - inset)
-            when (card) {
-                is Card.Value -> {
-                    header(card.metric, box)
-                    number(card.metric, inner)
-                }
-                is Card.Zoned -> {
-                    header(card.metric, box)
-                    val ladder = RectF(inner.left, box.bottom - LADDER_BOTTOM - PILL_HEIGHT, inner.right, box.bottom - LADDER_BOTTOM)
-                    ladder(card.metric, ladder)
-                    number(card.metric, RectF(inner.left, inner.top, inner.right, ladder.top - 9f))
-                }
-                is Card.Double -> {
-                    header(card.main, box)
-                    val line = inner.top + (inner.bottom - inner.top) * 0.6f
-                    number(card.main, RectF(inner.left, inner.top, inner.right, line - COMMA_ROOM), MAX_DOUBLE_SIZE)
-                    fill.color = theme.off
-                    canvas.drawRect(inner.left, line, inner.right, line + 3f, fill)
-                    secondary(card.secondary, RectF(inner.left, line + 10f, inner.right, inner.bottom))
-                }
-            }
-        }
+        private fun name(metric: Metric): String = context.getString(metric.label)
 
-        private fun header(
-            metric: Metric,
-            box: RectF,
+        private fun value(metric: Metric): String =
+            state.value(metric)?.let { Format.value(metric.kind, it, state.profile, Locale.getDefault()) } ?: Format.NO_VALUE
+
+        private fun searching(
+            x: Float,
+            baseline: Float,
+            room: Float,
+            align: Paint.Align = Paint.Align.LEFT,
         ) {
-            label(context.getString(metric.label), box.left + PADDING, box.top + LABEL_BASELINE, Paint.Align.LEFT)
-            label(Format.unit(metric.kind, state.profile), box.right - PADDING, box.top + LABEL_BASELINE, Paint.Align.RIGHT)
+            val message = context.getString(R.string.searching)
+            write(message, x, baseline, fit(message, room, 44f), align, theme.muted)
         }
 
         private fun label(
             value: String,
             x: Float,
             baseline: Float,
-            align: Paint.Align,
-            size: Float = LABEL_SIZE,
-        ) = write(value, x, baseline, align, size, theme.muted)
+            align: Paint.Align = Paint.Align.LEFT,
+        ) = write(value, x, baseline, LABEL, align, theme.muted)
 
         private fun write(
             value: String,
             x: Float,
             baseline: Float,
-            align: Paint.Align,
             size: Float,
-            color: Int,
+            align: Paint.Align = Paint.Align.LEFT,
+            color: Int = theme.ink,
         ) {
             text.textAlign = align
             text.textSize = size
             text.color = color
-            canvas.drawText(value, x, baseline, text)
-        }
-
-        private fun number(
-            metric: Metric,
-            box: RectF,
-            maxSize: Float = MAX_SIZE,
-        ) {
-            val reading = state[metric]
-            if (reading is Reading.Searching) {
-                val message = context.getString(R.string.searching)
-                val size = fitSize(message, box.width(), box.height(), SEARCHING_SIZE)
-                label(message, box.left, box.centerY() + size * CAP_HEIGHT / 2, Paint.Align.LEFT, size)
-                return
-            }
-            val value = valueText(metric)
-            val size = fitSize(value, box.width(), box.height(), maxSize)
-            write(value, box.left, box.centerY() + size * CAP_HEIGHT / 2, Paint.Align.LEFT, size, theme.ink)
-        }
-
-        private fun secondary(
-            metric: Metric,
-            box: RectF,
-        ) {
-            val name = context.getString(metric.label)
-            text.textSize = LABEL_SIZE
-            val free = box.width() - text.measureText(name) - 10f
-            val value = valueText(metric)
-            val size = fitSize(value, free, box.height(), MAX_SECONDARY_SIZE)
-            val baseline = box.centerY() + size * CAP_HEIGHT / 2
-            label(name, box.left, baseline, Paint.Align.LEFT)
-            write(value, box.right, baseline, Paint.Align.RIGHT, size, theme.ink)
-        }
-
-        private fun valueText(metric: Metric): String =
-            when (val reading = state[metric]) {
-                is Reading.Value -> Format.value(metric.kind, reading.value, state.profile, Locale.getDefault())
-                else -> Format.NO_VALUE
-            }
-
-        private fun ladder(
-            metric: Metric,
-            box: RectF,
-        ) {
-            val limits = state.profile.zones(metric.kind)
-            if (limits.isEmpty()) return
-            val active = (state[metric] as? Reading.Value)?.let { Format.zone(it.value, limits) }
-            val gap = if (box.width() > 300f) 6f else 4f
-            val pill = if (active == null) 0f else if (box.width() > 300f) 84f else 76f
-            val dots = if (active == null) limits.size else limits.size - 1
-            val dotWidth = if (dots == 0) 0f else (box.width() - pill - gap * (limits.size - 1)) / dots
-            var x = box.left
-            limits.indices.forEach { zone ->
-                val width = if (zone == active) pill else dotWidth
-                if (zone == active) {
-                    pill(zone, RectF(x, box.top, x + width, box.bottom))
-                } else {
-                    fill.color = theme.off
-                    val dot = RectF(x, box.centerY() - DOT_HEIGHT / 2, x + width, box.centerY() + DOT_HEIGHT / 2)
-                    canvas.drawRoundRect(dot, DOT_HEIGHT / 2, DOT_HEIGHT / 2, fill)
-                }
-                x += width + gap
-            }
-        }
-
-        private fun pill(
-            zone: Int,
-            box: RectF,
-        ) {
-            val radius = box.height() / 2
-            fill.color = Theme.zoneColor(zone)
-            canvas.drawRoundRect(box, radius, radius, fill)
-            theme.zoneOutline?.let {
-                stroke.color = it
-                stroke.strokeWidth = 3f
-                canvas.drawRoundRect(box, radius, radius, stroke)
-            }
-            val baseline = box.centerY() + PILL_TEXT * CAP_HEIGHT / 2
-            write("Z${zone + 1}", box.centerX(), baseline, Paint.Align.CENTER, PILL_TEXT, Theme.zoneTextColor(zone))
+            canvas.drawText(value, x, top + baseline, text)
         }
     }
 
-    /**
-     * Mayor tamaño con el que [value] cabe en el hueco. Mide con ceros, la cifra más ancha, para
-     * que el número no cambie de tamaño a cada segundo. El 1 inicial es mucho más estrecho y se
-     * mide tal cual.
-     */
-    internal fun fitSize(
-        value: String,
-        width: Float,
-        height: Float,
-        maxSize: Float,
-    ): Float {
-        val template = value.mapIndexed { i, c -> if (c.isDigit() && !(i == 0 && c == '1')) '0' else c }.joinToString("")
-        text.textSize = 100f
-        val widthAt100 = text.measureText(template)
-        return minOf(maxSize, height / CAP_HEIGHT, width * 100f / widthAt100)
-    }
-
-    internal fun measure(
+    private fun measure(
         value: String,
         size: Float,
     ): Float {
@@ -233,28 +324,25 @@ class ScreenRenderer(
         return text.measureText(value)
     }
 
+    private fun fit(
+        value: String,
+        room: Float,
+        maxSize: Float,
+    ): Float = min(maxSize, room * 100f / measure(value, 100f))
+
     private companion object {
         const val REF_WIDTH = 480f
         const val REF_HEIGHT = 641f
-        const val GAP = 7f
-        const val PADDING = 18f
-        const val CARD_RADIUS = 24f
-        const val HEADER = 42f
-        const val LABEL_BASELINE = 32f
-        const val LABEL_SIZE = 27f
-        const val BOTTOM_PADDING = 14f
-        const val BUTTON_INSET = 24f
-        const val LADDER_BOTTOM = 11f
-        const val PILL_HEIGHT = 50f
-        const val PILL_TEXT = 42f
-        const val DOT_HEIGHT = 22f
-        const val COMMA_ROOM = 16f
-        const val MAX_SIZE = 172f
-        const val MAX_DOUBLE_SIZE = 106f
-        const val MAX_SECONDARY_SIZE = 60f
-        const val SEARCHING_SIZE = 44f
+        const val MARGIN = 18f
+        const val LABEL = 27f
+        const val SEGMENT = 22f
+        const val SLANT = 0.249f
+        const val BAR = 24f
+        const val BAR_GAP = 5f
+        const val BARS_HEIGHT = 88f
+        const val BARS_BOTTOM = 232f
 
-        /** Alto de las cifras respecto al tamaño de letra. */
-        const val CAP_HEIGHT = 0.731f
+        /** La barra va de 40 a 60 %: con la escala completa, un 48/52 no se notaría. */
+        const val BALANCE_RANGE = 10f
     }
 }

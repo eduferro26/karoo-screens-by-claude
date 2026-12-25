@@ -1,8 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Karoo Screens</string>
-    <string name="screen_basic">Pantalla básica</string>
-    <string name="screen_basic_desc">Potencia, pulso, velocidad, media, distancia y ascenso. Úsala sola en una página, a pantalla completa.</string>
     <string name="screen_bands">Franjas</string>
     <string name="screen_bands_desc">Potencia y pulso con media, máximo y zonas; velocidad, media, distancia y ascenso. Úsala sola en una página, a pantalla completa.</string>
     <string name="screen_bands_gears">Franjas cambio</string>

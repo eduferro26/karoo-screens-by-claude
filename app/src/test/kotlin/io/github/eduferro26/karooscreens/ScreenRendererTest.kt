@@ -1,7 +1,6 @@
 package io.github.eduferro26.karooscreens
 
 import android.graphics.Bitmap
-import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -18,56 +17,6 @@ import java.io.File
 class ScreenRendererTest {
     private val renderer = ScreenRenderer(RuntimeEnvironment.getApplication())
     private val preview = RideState.PREVIEW
-
-    @Test
-    fun `dia y noche`() {
-        val day = save("dia", preview, false)
-        val night = save("noche", preview, true)
-        assertEquals(480, day.width)
-        assertEquals(641, day.height)
-        assertTrue(day.getPixel(240, 100) != night.getPixel(240, 100))
-    }
-
-    @Test
-    fun `valores largos, unidades imperiales y sin sensores`() {
-        val long =
-            preview.copy(
-                readings =
-                    mapOf(
-                        Metric.POWER_3S to Reading.Value(1042.0),
-                        Metric.HEART_RATE to Reading.Value(98.0),
-                        Metric.SPEED to Reading.Value(102.8 / 3.6),
-                        Metric.AVERAGE_SPEED to Reading.Value(28.8 / 3.6),
-                        Metric.DISTANCE to Reading.Value(284_800.0),
-                        Metric.ASCENT to Reading.Value(3888.0),
-                    ),
-            )
-        save("largos", long, false)
-        val imperial = preview.profile.copy(imperialDistance = true, imperialElevation = true)
-        save("imperial", preview.copy(profile = imperial), true)
-        val searching = mapOf(Metric.POWER_3S to Reading.Searching, Metric.HEART_RATE to Reading.Searching)
-        save("sin_sensores", preview.copy(readings = searching), false)
-        save("sin_perfil", RideState(), false)
-    }
-
-    @Test
-    fun `se adapta a otro tamano`() {
-        save("bajo", preview, false, 480, 590)
-    }
-
-    @Test
-    fun `cualquier numero cabe en su hueco`() {
-        listOf("0,0", "8,8", "19,9", "42,6", "88,8", "188,8", "888,8", "8", "88", "188", "888", "1888", "8888", "18888").forEach {
-            val size = renderer.fitSize(it, 191f, 103f, 172f)
-            assertTrue("$it no cabe", renderer.measure(it, size) <= 191.5f)
-        }
-    }
-
-    @Test
-    fun `el tamano no baila con cada cambio de cifra`() {
-        val sizes = (200..999).map { renderer.fitSize("$it", 191f, 103f, 172f) }.toSet()
-        assertEquals(1, sizes.size)
-    }
 
     @Test
     fun franjas() {
@@ -96,7 +45,7 @@ class ScreenRendererTest {
                             Metric.SHIFTING_BATTERY to 4.0,
                         ).mapValues { Reading.Value(it.value) },
             )
-        listOf(Screens.BANDS, Screens.BANDS_GEARS).forEach { screen ->
+        Screens.ALL.forEach { screen ->
             listOf("ejemplo" to preview, "largos" to long, "buscando" to searching, "vacia" to empty, "sin_perfil" to RideState()).forEach { (name, state) ->
                 val day = save("${screen.typeId}_${name}_dia", state, false, screen = screen)
                 val night = save("${screen.typeId}_${name}_noche", state, true, screen = screen)
@@ -108,7 +57,7 @@ class ScreenRendererTest {
 
     @Test
     fun `las franjas acaban antes de los botones del Karoo`() {
-        listOf(Screens.BANDS, Screens.BANDS_GEARS).forEach { screen ->
+        Screens.ALL.forEach { screen ->
             assertTrue(screen.bands.map { it.height }.sum() <= 623f)
         }
     }
@@ -119,7 +68,7 @@ class ScreenRendererTest {
         night: Boolean,
         width: Int = 480,
         height: Int = 641,
-        screen: Screen = Screens.BASIC,
+        screen: Screen,
     ): Bitmap {
         val bitmap = renderer.render(screen, state, night, width, height)
         val file = File("build/capturas/$name.png")

@@ -4,8 +4,7 @@ Pantallas completas para el Hammerhead Karoo con un estilo visual propio. Cada p
 
 ## Pantallas
 
-- **Pantalla básica**: potencia (media de 3 s) y pulso con su escalera de zonas, velocidad, velocidad media, distancia y ascenso.
-- **Franjas**: los mismos datos, más media y máximo de potencia y pulso, y la posición dentro de cada zona.
+- **Franjas**: potencia (media de 3 s) y pulso con media, máximo, zona y posición dentro de ella; velocidad, velocidad media, distancia y ascenso.
 - **Franjas cambio**: IF, TSS, equilibrio izquierda-derecha (3 s), cadencia, marcha y batería del cambio.
 
 Las zonas y las unidades salen del perfil del Karoo, y los colores siguen su modo día/noche.
@@ -22,10 +21,9 @@ Las zonas y las unidades salen del perfil del Karoo, y los colores siguen su mod
 |---|---|
 | `Metric.kt` | Los datos del Karoo que se pueden usar |
 | `Format.kt` | Unidades, decimales y cálculo de la zona |
-| `Screens.kt` | Las pantallas: qué tarjeta o franja va dónde y con qué dato |
+| `Screens.kt` | Las pantallas: qué franja va dónde y con qué dato |
 | `Theme.kt` | Los colores de día, de noche y de las zonas |
-| `ScreenRenderer.kt` | El dibujo de cada tipo de tarjeta |
-| `BandPainter.kt` | El dibujo de cada tipo de franja |
+| `ScreenRenderer.kt` | El dibujo de cada tipo de franja |
 | `ScreenDataType.kt` | La conexión con el Karoo |
 
 - **Cambiar un dato**: añádelo a `Metric.kt` si no está y cámbialo en `Screens.kt`.
@@ -35,4 +33,4 @@ Los tests dibujan la pantalla y dejan las imágenes en `app/build/capturas`.
 
 La clave `app/sideload.keystore` es pública a propósito: solo sirve para que cada versión se instale encima de la anterior.
 
-La letra de las tarjetas es una modificación de [Dosis](https://github.com/googlefonts/dosis-vf) (licencia OFL, en `maquetas/fuentes/LICENSE-dosis`), con el cero sin punto. La de las franjas es [Barlow Semi Condensed](https://github.com/jpt/barlow) (OFL, en `maquetas/fuentes/LICENSE-barlow-semi-condensed`).
+La letra es [Barlow Semi Condensed](https://github.com/jpt/barlow) (OFL, en `maquetas/fuentes/LICENSE-barlow-semi-condensed`).

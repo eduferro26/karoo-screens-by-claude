@@ -1,21 +1,6 @@
 package io.github.eduferro26.karooscreens
 
-/** Piezas con las que se compone una pantalla. */
-sealed interface Card {
-    /** Nombre, unidad y número. */
-    data class Value(val metric: Metric) : Card
-
-    /** Como [Value], con la escalera de zonas debajo. */
-    data class Zoned(val metric: Metric) : Card
-
-    /** Dos datos de la misma unidad: uno grande y otro pequeño debajo. */
-    data class Double(val main: Metric, val secondary: Metric) : Card
-}
-
-/** Fila de tarjetas de igual ancho. [weight] reparte la altura entre las filas. */
-data class Row(val weight: Float, val cards: List<Card>)
-
-/** Una franja horizontal del tema Franjas. [height] está en píxeles del Karoo 3. */
+/** Una franja horizontal de la pantalla. [height] está en píxeles del Karoo 3. */
 sealed class Band(val height: Float, val metrics: List<Metric>) {
     /** Dato protagonista centrado, con media y máximo a los lados y la barra de zonas. */
     data class Main(val metric: Metric, val average: Metric, val max: Metric) : Band(200f, listOf(metric, average, max))
@@ -42,45 +27,15 @@ sealed class Band(val height: Float, val metrics: List<Metric>) {
     )
 }
 
-sealed interface Screen {
-    val typeId: String
+data class Screen(val typeId: String, val bands: List<Band>) {
     val metrics: Set<Metric>
-}
-
-data class BandScreen(override val typeId: String, val bands: List<Band>) : Screen {
-    override val metrics: Set<Metric>
         get() = bands.flatMap { it.metrics }.toSet()
-}
-
-data class CardScreen(override val typeId: String, val rows: List<Row>) : Screen {
-    override val metrics: Set<Metric>
-        get() =
-            rows
-                .flatMap { it.cards }
-                .flatMap {
-                    when (it) {
-                        is Card.Value -> listOf(it.metric)
-                        is Card.Zoned -> listOf(it.metric)
-                        is Card.Double -> listOf(it.main, it.secondary)
-                    }
-                }.toSet()
 }
 
 /** Las pantallas de la extensión. Cada una necesita además su DataType en extension_info.xml. */
 object Screens {
-    val BASIC =
-        CardScreen(
-            typeId = "basica",
-            rows =
-                listOf(
-                    Row(232f, listOf(Card.Zoned(Metric.POWER_3S))),
-                    Row(212f, listOf(Card.Zoned(Metric.HEART_RATE), Card.Double(Metric.SPEED, Metric.AVERAGE_SPEED))),
-                    Row(169f, listOf(Card.Value(Metric.DISTANCE), Card.Value(Metric.ASCENT))),
-                ),
-        )
-
-    val BANDS =
-        BandScreen(
+    val MAIN =
+        Screen(
             typeId = "franjas",
             bands =
                 listOf(
@@ -91,8 +46,8 @@ object Screens {
                 ),
         )
 
-    val BANDS_GEARS =
-        BandScreen(
+    val GEARS =
+        Screen(
             typeId = "franjas-cambio",
             bands =
                 listOf(
@@ -103,5 +58,5 @@ object Screens {
                 ),
         )
 
-    val ALL = listOf(BASIC, BANDS, BANDS_GEARS)
+    val ALL = listOf(MAIN, GEARS)
 }
