@@ -61,7 +61,7 @@ jobs:
         uses: softprops/action-gh-release@v3
         with:
           tag_name: v0.1.0-b${{ github.run_number }}
-          name: Karoo Screens 0.1.0 (compilación ${{ github.run_number }})
+          name: Screens 0.1.0 (compilación ${{ github.run_number }})
           target_commitish: ${{ github.sha }}
           files: |
             karoo-screens.apk

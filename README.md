@@ -1,4 +1,4 @@
-# Karoo Screens
+# Screens
 
 Pantallas completas para el Hammerhead Karoo con un estilo visual propio. Cada pantalla es un único campo gráfico que ocupa la página entera.
 
@@ -13,7 +13,7 @@ Las zonas y las unidades salen del perfil del Karoo, y los colores siguen su mod
 
 1. Abre en el móvil el enlace de la última versión y compártelo con la app Hammerhead Companion:
    `https://github.com/eduferro26/karoo-screens-by-claude/releases/latest/download/karoo-screens.apk`
-2. En el Karoo, edita un perfil, añade una página con **un solo campo** y elige Karoo Screens → la pantalla que quieras.
+2. En el Karoo, edita un perfil, añade una página con **un solo campo** y elige Screens → la pantalla que quieras.
 
 ## Cómo está organizado
 
