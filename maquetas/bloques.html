@@ -9,8 +9,8 @@ svg{display:block}
 <div id="pantallas" class="g"></div><div id="zonas" class="g"></div>
 <script>
 const Z=['#0B816B','#0B810B','#CAA315','#CA6A15','#B10E40','#5731A4','#484154'], on=z=>(z==2||z==3)?'#000':'#fff';
-const T={d:{bg:'#fff',alt:'#E8EBEE',ink:'#0B0B0B',mut:'#4A4A4A',off:'#C4C4C4',act:'#0B62D6',good:'#0B810B',line:'#fff'},
-         n:{bg:'#000',alt:'#1E2124',ink:'#fff',mut:'#B4B4B4',off:'#4A4A4A',act:'#2F7FE0',good:'#2FAE2F',line:'#000'}};
+const T={d:{bg:'#DDDDDD',alt:'#fff',ink:'#0B0B0B',mut:'#4A4A4A',off:'#C4C4C4',act:'#0B62D6',good:'#0B810B',line:'#fff'},
+         n:{bg:'#484848',alt:'#000',ink:'#fff',mut:'#B4B4B4',off:'#4A4A4A',act:'#2F7FE0',good:'#2FAE2F',line:'#000'}};
 const m=document.createElement('canvas').getContext('2d');
 const w=(s,z)=>{m.font=`600 ${z}px P`;return m.measureText(s).width};
 const fit=(s,r,z)=>Math.min(z,r*100/w(s,100));
