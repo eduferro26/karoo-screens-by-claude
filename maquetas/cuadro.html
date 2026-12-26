@@ -1,0 +1,51 @@
+<!doctype html><meta charset="utf-8"><title>Cuadro digital</title>
+<style>
+@font-face{font-family:P;src:url(fuentes/saira-condensed-latin-700-normal.woff2)}
+body{margin:0;background:#78839a;font-family:P;font-weight:700}
+.g{display:grid;grid-template-columns:repeat(3,480px);gap:16px;padding:16px;width:max-content}
+svg{display:block}
+</style>
+<div id="pantallas" class="g"></div><div id="niveles" class="g"></div>
+<script>
+const T={d:{gap:'#DDDDDD',bg:'#fff',ink:'#0B0B0B',mut:'#4A4A4A',off:'#DADDE0',act:'#0B62D6',good:'#0B810B',z:['#0B816B','#0B810B','#CAA315','#CA6A15','#B10E40','#5731A4','#484154']},
+         n:{gap:'#484848',bg:'#000',ink:'#fff',mut:'#B4B4B4',off:'#2C2F33',act:'#5AA9FF',good:'#2FAE2F',z:['#12B596','#2FAE2F','#E8BE2A','#F08A2C','#FF3B63','#8F68F5','#A79DBB']}};
+const PZ=[0,138,188,226,263,301,376],HZ=[0,141,158,172,185];
+const m=document.createElement('canvas').getContext('2d');
+const w=(s,z)=>{m.font=`700 ${z}px P`;return m.measureText(s).width};
+const fit=(s,r,z)=>Math.min(z,r*100/w(s+'',100));
+const t=(s,x,y,z,c,a='start')=>`<text x="${x}" y="${y}" font-size="${z}" fill="${c}" text-anchor="${a}">${s}</text>`;
+const r=(x,y,W,H,c)=>`<rect x="${x}" y="${y}" width="${W}" height="${H}" fill="${c}"/>`;
+const zone=(v,l)=>{let z=0;l.forEach((x,i)=>{if(v>=x)z=i});return z};
+// barras que se encienden hasta el valor, cada una más alta y con el color de su zona
+function ramp(q,x,W,base,lo,hi,h0,h1,p,n,v,limits){let s='';const st=(hi-lo)/n,bw=(W-(n-1)*4)/n;
+ for(let i=0;i<n;i++){const H=h0+(h1-h0)*Math.pow(i/(n-1),p),from=lo+i*st;
+  s+=r(x+i*(bw+4),base-H,bw,H,v>from?(limits?q.z[zone(from+st/2,limits)]:q.act):q.off)}return s}
+function main(q,y,h,name,v,unit,limits,lo,hi,med,max){const s=fit(v,232,152);
+ let o=r(0,y,480,h,q.bg)+ramp(q,16,448,y+h-10,lo,hi,14,h-22,2.6,28,+v,limits)
+ +t(name,18,y+30,27,q.mut)+t(unit,18+w(name,27)+10,y+30,27,q.mut)+t(v,13,y+36+(h-86)/2+s*.35,s,q.ink);
+ [['Media',med,34],['Máx',max,71]].forEach(([k,d,b])=>o+=t(k,252,y+b,24,q.mut)+t(d,315,y+b,38,q.ink));return o}
+function cell(q,x,y,h,name,v,unit,W=237.5,extra=''){const s=fit(v,extra?140:W-30,extra?90:h<130?86:112),b=extra?y+106:y+40+(Math.min(h,150)-54+s*.7)/2;
+ return r(x,y,W,h,q.bg)+t(name,x+18,y+30,27,q.mut)+t(unit,x+W-16,y+30,27,q.mut,'end')+t(v,x+14,b,s,q.ink)+extra}
+const svg=(q,s,h=641)=>`<svg width="480" height="${h}">${r(0,0,480,h,q.gap)}${s}</svg>`;
+const rodar=q=>svg(q,main(q,0,194,'Potencia 3s','312','W',PZ,0,440,'238','416')+main(q,199,194,'Pulso','176','ppm',HZ,90,200,'136','182')
+ +cell(q,0,398,110,'Velocidad','31,4','km/h')+cell(q,242.5,398,110,'Cadencia','88','rpm')+cell(q,0,513,128,'Distancia','42,6','km')+cell(q,242.5,513,128,'Tiempo','1:32','h'));
+// equilibrio: los segmentos se encienden desde el centro hacia la pierna que más empuja, 1 % cada uno
+function balance(q,y,l){let s=r(0,y,480,125,q.bg)+t('Izquierda',18,y+30,27,q.mut)+t('3s',240,y+30,27,q.mut,'middle')+t('Derecha',462,y+30,27,q.mut,'end')
+ +t(l,14,y+108,98,q.ink)+t('%',14+w(l+'',98)+4,y+108,25,q.mut)+t(100-l,462-w('%',25)-4,y+108,98,q.ink,'end')+t('%',462,y+108,25,q.mut,'end');
+ for(let i=1;i<=5;i++)for(const d of[-1,1]){const H=18+i*9;s+=r(240+d*(2+i*15)-5.5,y+109-H,11,H,(50-l)*d>=i?q.act:q.off)}
+ return s+r(238,y+44,4,65,q.mut)}
+function pedaleo(q){let s=cell(q,0,0,135,'Cadencia','88','rpm',237.5,ramp(q,16,205,127,40,120,6,82,4,16,88))
+ +cell(q,242.5,0,135,'Potencia 3s','312','W',237.5,ramp(q,258.5,205,127,0,440,6,82,4,16,312,PZ))+balance(q,140,48);
+ s+=r(0,270,480,371,q.bg)+t('Marcha',18,302,27,q.mut);const g=q.good;
+ for(const cx of[279,441])s+=`<circle cx="${cx}" cy="297" r="19" fill="none" stroke="${g}" stroke-width="4"/><circle cx="${cx}" cy="297" r="13" fill="${g}"/>`;
+ s+=`<rect x="322" y="281" width="74" height="32" rx="4" fill="none" stroke="${g}" stroke-width="4"/>`+r(400,290,6,14,g)+r(328,287,50,20,g);
+ let x=12;s+=t('50',x,446,164,q.ink);x+=w('50',164)+10;s+=t('×',x,446,90,q.mut);x+=w('×',90)+10;s+=t('17',x,446,164,q.ink);
+ for(let i=0;i<2;i++){const H=130*(.7+.3*i);s+=r(18+i*29,604-H,24,H,i==1?q.act:q.off)}
+ for(let i=0;i<12;i++){const H=130*(1-.7*i/11);s+=r(119+i*29,604-H,24,H,i==6?q.act:q.off)}return svg(q,s)}
+function resumen(q){const R=[[['Distancia','42,6','km'],['Tiempo','1:32','h']],[['Vel. media','27,8','km/h'],['Ascenso','1184','m']],[['Intensidad','0,82','IF'],['Carga','96','TSS']],[['P. normaliz.','251','W'],['Energía','1314','kJ']]];
+ return svg(q,R.map((p,i)=>p.map((c,j)=>cell(q,j*242.5,i*155,i==3?176:150,...c)).join('')).join(''))}
+document.fonts.load('700 20px P').then(()=>{
+ pantallas.innerHTML=[T.d,T.n].map(q=>rodar(q)+pedaleo(q)+resumen(q)).join('');
+ niveles.innerHTML=[T.d,T.n].map(q=>['98','245','1042'].map(v=>svg(q,main(q,0,194,'Potencia 3s',v,'W',PZ,0,440,'238',v=='1042'?'1042':'416'),194)).join('')).join('');
+ document.body.dataset.ok=1});
+</script>
