@@ -10,6 +10,10 @@ Pantallas completas para el Hammerhead Karoo con un estilo visual propio. Cada p
 
 Al abrir la app se elige el estilo de todas ellas: **Franjas** (fondo liso y líneas finas) o **Tarjetas** (cada dato en su recuadro).
 
+![Franjas](docs/franjas.png)
+
+![Tarjetas](docs/tarjetas.png)
+
 Las zonas y las unidades salen del perfil del Karoo, y los colores siguen su modo día/noche.
 
 ## Instalar
