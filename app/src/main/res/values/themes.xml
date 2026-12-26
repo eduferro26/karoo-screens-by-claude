@@ -1,11 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Colores del libro de estilo: las pantallas de ajustes del Karoo son siempre claras. -->
 <resources>
-    <color name="background">#DDDDDD</color>
-    <color name="card">#FFFFFF</color>
-    <color name="ink">#071D3A</color>
+    <dimen name="sample_width">105.6dp</dimen>
+    <dimen name="sample_height">141dp</dimen>
+
+    <color name="background">#FFFFFF</color>
+    <color name="band">#F4F4F4</color>
+    <color name="divider">#DDDDDD</color>
+    <color name="accent">#A0B4BE</color>
+    <color name="ink">#000000</color>
+    <color name="secondary">#7D7D7D</color>
+    <color name="hint">#979797</color>
+    <color name="selected">#0DBA75</color>
 
     <style name="Theme.Screens" parent="android:Theme.Material.Light.NoActionBar">
-        <item name="android:windowBackground">@color/background</item>
-        <item name="android:statusBarColor">@color/background</item>
+        <item name="android:windowBackground">@color/band</item>
+        <item name="android:windowFullscreen">true</item>
     </style>
 </resources>

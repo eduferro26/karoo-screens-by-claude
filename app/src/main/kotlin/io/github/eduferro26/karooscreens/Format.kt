@@ -9,6 +9,7 @@ object Format {
     private const val METERS_PER_MILE = 1609.344
     private const val FEET_PER_METER = 3.28084
     private const val SECONDS_PER_HOUR = 3600.0
+    private const val MS_PER_MINUTE = 60_000.0
 
     fun value(
         kind: Kind,
@@ -18,11 +19,12 @@ object Format {
     ): String {
         val metersPerUnit = if (profile.imperialDistance) METERS_PER_MILE else 1000.0
         return when (kind) {
-            Kind.POWER, Kind.HEART_RATE, Kind.CADENCE, Kind.LOAD, Kind.PERCENT, Kind.COUNT -> raw.roundToInt().toString()
+            Kind.POWER, Kind.HEART_RATE, Kind.CADENCE, Kind.LOAD, Kind.PERCENT, Kind.COUNT, Kind.ENERGY -> raw.roundToInt().toString()
             Kind.SPEED -> String.format(locale, "%.1f", raw * SECONDS_PER_HOUR / metersPerUnit)
             Kind.INTENSITY -> String.format(locale, "%.2f", raw)
             Kind.DISTANCE -> String.format(locale, "%.1f", raw / metersPerUnit)
             Kind.ELEVATION -> (if (profile.imperialElevation) raw * FEET_PER_METER else raw).roundToInt().toString()
+            Kind.DURATION -> (raw / MS_PER_MINUTE).toInt().let { String.format(locale, "%d:%02d", it / 60, it % 60) }
         }
     }
 
@@ -41,6 +43,8 @@ object Format {
             Kind.LOAD -> "TSS"
             Kind.PERCENT -> "%"
             Kind.COUNT -> ""
+            Kind.DURATION -> "h"
+            Kind.ENERGY -> "kJ"
         }
 
     /** Zona (desde 0) según los límites inferiores del perfil, o null si no hay zonas. */

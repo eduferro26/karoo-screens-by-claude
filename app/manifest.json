@@ -7,5 +7,5 @@
     "latestVersionCode": 1,
     "developer": "eduferro26",
     "description": "Pantallas completas para el Karoo con un estilo propio.",
-    "releaseNotes": "La app pasa a llamarse Screens."
+    "releaseNotes": "Tres pantallas: Rodar, Pedaleo y Resumen. Abre la app para elegir el estilo: Franjas o Tarjetas."
 }

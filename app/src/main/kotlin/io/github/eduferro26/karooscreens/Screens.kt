@@ -1,20 +1,17 @@
 package io.github.eduferro26.karooscreens
 
-/** Una franja horizontal de la pantalla. [height] está en píxeles del Karoo 3. */
-sealed class Band(val height: Float, val metrics: List<Metric>) {
-    /** Dato protagonista centrado, con media y máximo a los lados y la barra de zonas. */
-    data class Main(val metric: Metric, val average: Metric, val max: Metric) : Band(200f, listOf(metric, average, max))
+/** Una pieza de pantalla, a todo lo ancho. Dice qué datos lleva; cómo se dibujan lo decide el [Style]. */
+sealed class Piece(val metrics: List<Metric>) {
+    /** Dato protagonista con su media, su máximo y la barra de zonas. */
+    data class Main(val metric: Metric, val average: Metric, val max: Metric) : Piece(listOf(metric, average, max))
 
-    /** Dato grande a la izquierda, con media y máximo a la derecha. */
-    data class Wide(val metric: Metric, val average: Metric, val max: Metric) : Band(122f, listOf(metric, average, max))
-
-    data class Pair(val left: Metric, val right: Metric) : Band(110f, listOf(left, right))
+    data class Pair(val left: Metric, val right: Metric) : Piece(listOf(left, right))
 
     /** Reparto entre las dos piernas. El Karoo solo da la izquierda. */
-    data object Balance : Band(142f, listOf(Metric.BALANCE_LEFT_3S))
+    data object Balance : Piece(listOf(Metric.BALANCE_LEFT_3S))
 
-    data object Gears : Band(
-        236f,
+    /** Marcha, dibujo de platos y piñones, y baterías del cambio. */
+    data object Gears : Piece(
         listOf(
             Metric.FRONT_GEAR,
             Metric.FRONT_TEETH,
@@ -23,40 +20,51 @@ sealed class Band(val height: Float, val metrics: List<Metric>) {
             Metric.REAR_TEETH,
             Metric.REAR_GEARS,
             Metric.SHIFTING_BATTERY,
+            Metric.LEFT_SHIFTER_BATTERY,
+            Metric.RIGHT_SHIFTER_BATTERY,
         ),
     )
 }
 
-data class Screen(val typeId: String, val bands: List<Band>) {
+data class Screen(val typeId: String, val pieces: List<Piece>) {
     val metrics: Set<Metric>
-        get() = bands.flatMap { it.metrics }.toSet()
+        get() = pieces.flatMap { it.metrics }.toSet()
 }
 
-/** Las pantallas de la extensión. Cada una necesita además su DataType en extension_info.xml. */
+/**
+ * Las pantallas de la extensión. Cada una necesita además su DataType en extension_info.xml.
+ * Los typeId no se cambian aunque cambie el nombre: son los que guardan las páginas ya montadas.
+ */
 object Screens {
-    val MAIN =
+    val RIDE =
         Screen(
             typeId = "franjas",
-            bands =
+            pieces =
                 listOf(
-                    Band.Main(Metric.POWER_3S, Metric.AVERAGE_POWER, Metric.MAX_POWER),
-                    Band.Main(Metric.HEART_RATE, Metric.AVERAGE_HEART_RATE, Metric.MAX_HEART_RATE),
-                    Band.Pair(Metric.SPEED, Metric.AVERAGE_SPEED),
-                    Band.Pair(Metric.DISTANCE, Metric.ASCENT),
+                    Piece.Main(Metric.POWER_3S, Metric.AVERAGE_POWER, Metric.MAX_POWER),
+                    Piece.Main(Metric.HEART_RATE, Metric.AVERAGE_HEART_RATE, Metric.MAX_HEART_RATE),
+                    Piece.Pair(Metric.SPEED, Metric.CADENCE),
+                    Piece.Pair(Metric.DISTANCE, Metric.TIME),
                 ),
         )
 
-    val GEARS =
+    val PEDALING =
         Screen(
             typeId = "franjas-cambio",
-            bands =
+            pieces = listOf(Piece.Pair(Metric.CADENCE, Metric.POWER_3S), Piece.Balance, Piece.Gears),
+        )
+
+    val SUMMARY =
+        Screen(
+            typeId = "resumen",
+            pieces =
                 listOf(
-                    Band.Pair(Metric.INTENSITY_FACTOR, Metric.TRAINING_LOAD),
-                    Band.Balance,
-                    Band.Wide(Metric.CADENCE, Metric.AVERAGE_CADENCE, Metric.MAX_CADENCE),
-                    Band.Gears,
+                    Piece.Pair(Metric.DISTANCE, Metric.TIME),
+                    Piece.Pair(Metric.AVERAGE_SPEED, Metric.ASCENT),
+                    Piece.Pair(Metric.INTENSITY_FACTOR, Metric.TRAINING_LOAD),
+                    Piece.Pair(Metric.NORMALIZED_POWER, Metric.ENERGY),
                 ),
         )
 
-    val ALL = listOf(MAIN, GEARS)
+    val ALL = listOf(RIDE, PEDALING, SUMMARY)
 }

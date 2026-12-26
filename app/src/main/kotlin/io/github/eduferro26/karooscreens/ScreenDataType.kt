@@ -6,6 +6,7 @@ import android.widget.RemoteViews
 import io.hammerhead.karooext.KarooSystemService
 import io.hammerhead.karooext.extension.DataTypeImpl
 import io.hammerhead.karooext.internal.ViewEmitter
+import io.hammerhead.karooext.models.DataPoint
 import io.hammerhead.karooext.models.OnStreamState
 import io.hammerhead.karooext.models.StreamState
 import io.hammerhead.karooext.models.UpdateGraphicConfig
@@ -40,12 +41,13 @@ class ScreenDataType(
         scope.launch {
             val renderer = ScreenRenderer(context)
             val (width, height) = config.viewSize
-            var drawn: Pair<RideState, Boolean>? = null
+            val preference = StylePreference(context)
+            var drawn: Triple<RideState, Boolean, Style>? = null
             while (isActive) {
-                val next = state.value to isNight(context)
+                val next = Triple(state.value, isNight(context), preference.style)
                 if (next != drawn) {
                     val views = RemoteViews(context.packageName, R.layout.screen)
-                    views.setImageViewBitmap(R.id.screen, renderer.render(screen, next.first, next.second, width, height))
+                    views.setImageViewBitmap(R.id.screen, renderer.render(screen, next.third, next.first, next.second, width, height))
                     emitter.updateView(views)
                     drawn = next
                 }
@@ -62,7 +64,7 @@ class ScreenDataType(
         val streams =
             screen.metrics.groupBy { it.dataTypeId }.map { (dataTypeId, metrics) ->
                 karoo.addConsumer(OnStreamState.StartStreaming(dataTypeId)) { event: OnStreamState ->
-                    val readings = metrics.associateWith { event.state.toReading(it.field) }
+                    val readings = metrics.associateWith { event.state.toReading(it) }
                     state.update { it.copy(readings = it.readings + readings) }
                 }
             }
@@ -84,11 +86,18 @@ class ScreenDataType(
     }
 }
 
-internal fun StreamState.toReading(field: String?): Reading =
+internal fun StreamState.toReading(metric: Metric): Reading =
     when (this) {
-        is StreamState.Streaming -> (if (field == null) dataPoint.singleValue else dataPoint.values[field])?.let { Reading.Value(it) } ?: Reading.None
+        is StreamState.Streaming -> metric.from(dataPoint)?.let { Reading.Value(it) } ?: Reading.None
         StreamState.Searching -> Reading.Searching
         else -> Reading.None
+    }
+
+private fun Metric.from(point: DataPoint): Double? =
+    when {
+        read != null -> read.invoke(point.values)
+        field != null -> point.values[field]
+        else -> point.singleValue
     }
 
 private fun UserProfile.toProfile() =

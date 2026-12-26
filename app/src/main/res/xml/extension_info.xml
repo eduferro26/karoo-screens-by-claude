@@ -6,15 +6,22 @@
 
     <DataType
         typeId="franjas"
-        displayName="@string/screen_bands"
-        description="@string/screen_bands_desc"
+        displayName="@string/screen_ride"
+        description="@string/screen_ride_desc"
         graphical="true"
         icon="@drawable/ic_screens" />
 
     <DataType
         typeId="franjas-cambio"
-        displayName="@string/screen_bands_gears"
-        description="@string/screen_bands_gears_desc"
+        displayName="@string/screen_pedaling"
+        description="@string/screen_pedaling_desc"
+        graphical="true"
+        icon="@drawable/ic_screens" />
+
+    <DataType
+        typeId="resumen"
+        displayName="@string/screen_summary"
+        description="@string/screen_summary_desc"
         graphical="true"
         icon="@drawable/ic_screens" />
 </ExtensionInfo>

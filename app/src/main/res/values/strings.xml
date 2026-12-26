@@ -1,10 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Screens</string>
-    <string name="screen_bands">Franjas</string>
-    <string name="screen_bands_desc">Potencia y pulso con media, máximo y zonas; velocidad, media, distancia y ascenso. Úsala sola en una página, a pantalla completa.</string>
-    <string name="screen_bands_gears">Franjas cambio</string>
-    <string name="screen_bands_gears_desc">IF, TSS, equilibrio, cadencia, marcha y batería del cambio. Úsala sola en una página, a pantalla completa.</string>
+    <string name="screen_ride">Rodar</string>
+    <string name="screen_ride_desc">Potencia y pulso con media, máximo y zonas; velocidad, cadencia, distancia y tiempo. Úsala sola en una página, a pantalla completa.</string>
+    <string name="screen_pedaling">Pedaleo</string>
+    <string name="screen_pedaling_desc">Cadencia, potencia, equilibrio, marcha y baterías del cambio. Úsala sola en una página, a pantalla completa.</string>
+    <string name="screen_summary">Resumen</string>
+    <string name="screen_summary_desc">Distancia, tiempo, velocidad media, ascenso, IF, TSS, potencia normalizada y energía. Úsala sola en una página, a pantalla completa.</string>
 
     <string name="power">Potencia</string>
     <string name="heart_rate">Pulso</string>
@@ -12,6 +14,10 @@
     <string name="average">Media</string>
     <string name="distance">Distancia</string>
     <string name="ascent">Ascenso</string>
+    <string name="average_speed">Vel. media</string>
+    <string name="time">Tiempo</string>
+    <string name="normalized_power">P. normaliz.</string>
+    <string name="energy">Energía</string>
     <string name="max">Máx</string>
     <string name="cadence">Cadencia</string>
     <string name="intensity">Intensidad</string>
@@ -20,16 +26,14 @@
     <string name="right">Derecha</string>
     <string name="gear">Marcha</string>
     <string name="battery">Batería</string>
-    <string-array name="battery_levels">
-        <item>Llena</item>
-        <item>Buena</item>
-        <item>Normal</item>
-        <item>Baja</item>
-        <item>Crítica</item>
-    </string-array>
     <string name="searching">Buscando…</string>
 
-    <string name="about_version">Versión %1$s</string>
-    <string name="about_steps">1. Edita un perfil y añade una página con un solo campo.\n\n2. Elige Screens y después la pantalla que quieras.</string>
+    <string name="settings_title">Estilo</string>
+    <string name="style_bands">Franjas</string>
+    <string name="style_bands_desc">Fondo liso y líneas finas</string>
+    <string name="style_cards">Tarjetas</string>
+    <string name="style_cards_desc">Cada dato en su recuadro</string>
+    <string name="settings_steps">Para añadir pantallas, edita un perfil del Karoo y crea una página con un solo campo de Screens.</string>
+    <string name="settings_version">Versión %1$s</string>
     <string name="back">Volver</string>
 </resources>

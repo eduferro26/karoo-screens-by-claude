@@ -2,23 +2,25 @@ package io.github.eduferro26.karooscreens
 
 import io.hammerhead.karooext.models.DataType
 
-/** Cómo se convierte y se escribe un dato. El Karoo entrega metros y metros por segundo. */
-enum class Kind { POWER, HEART_RATE, SPEED, DISTANCE, ELEVATION, CADENCE, INTENSITY, LOAD, PERCENT, COUNT }
+/** Cómo se convierte y se escribe un dato. El Karoo entrega metros, metros por segundo y milisegundos. */
+enum class Kind { POWER, HEART_RATE, SPEED, DISTANCE, ELEVATION, CADENCE, INTENSITY, LOAD, PERCENT, COUNT, DURATION, ENERGY }
 
 /**
  * Un dato del Karoo. Para usar uno nuevo en una pantalla basta con añadirlo aquí.
- * [field] solo hace falta cuando el tipo de dato trae varios valores.
+ * [field] solo hace falta cuando el tipo de dato trae varios valores, y [read], cuando además hay
+ * que buscar entre ellos.
  */
 enum class Metric(
     val dataTypeId: String,
     val label: Int,
     val kind: Kind,
     val field: String? = null,
+    val read: ((Map<String, Double>) -> Double?)? = null,
 ) {
     POWER_3S(DataType.Type.SMOOTHED_3S_AVERAGE_POWER, R.string.power, Kind.POWER),
     HEART_RATE(DataType.Type.HEART_RATE, R.string.heart_rate, Kind.HEART_RATE),
     SPEED(DataType.Type.SPEED, R.string.speed, Kind.SPEED),
-    AVERAGE_SPEED(DataType.Type.AVERAGE_SPEED, R.string.average, Kind.SPEED),
+    AVERAGE_SPEED(DataType.Type.AVERAGE_SPEED, R.string.average_speed, Kind.SPEED),
     DISTANCE(DataType.Type.DISTANCE, R.string.distance, Kind.DISTANCE),
     ASCENT(DataType.Type.ELEVATION_GAIN, R.string.ascent, Kind.ELEVATION),
     AVERAGE_POWER(DataType.Type.AVERAGE_POWER, R.string.average, Kind.POWER),
@@ -26,8 +28,11 @@ enum class Metric(
     AVERAGE_HEART_RATE(DataType.Type.AVERAGE_HR, R.string.average, Kind.HEART_RATE),
     MAX_HEART_RATE(DataType.Type.MAX_HR, R.string.max, Kind.HEART_RATE),
     CADENCE(DataType.Type.CADENCE, R.string.cadence, Kind.CADENCE),
-    AVERAGE_CADENCE(DataType.Type.AVERAGE_CADENCE, R.string.average, Kind.CADENCE),
-    MAX_CADENCE(DataType.Type.MAX_CADENCE, R.string.max, Kind.CADENCE),
+
+    /** Tiempo grabando, sin las pausas. */
+    TIME(DataType.Type.ELAPSED_TIME, R.string.time, Kind.DURATION),
+    NORMALIZED_POWER(DataType.Type.NORMALIZED_POWER, R.string.normalized_power, Kind.POWER),
+    ENERGY(DataType.Type.ENERGY_OUTPUT, R.string.energy, Kind.ENERGY),
     INTENSITY_FACTOR(DataType.Type.INTENSITY_FACTOR, R.string.intensity, Kind.INTENSITY),
     TRAINING_LOAD(DataType.Type.TRAINING_STRESS_SCORE, R.string.load, Kind.LOAD),
     BALANCE_LEFT_3S(
@@ -45,6 +50,8 @@ enum class Metric(
 
     /** Posición en `BatteryStatus` del SDK: de 0 (llena) a 4 (crítica); 5 es no válida. */
     SHIFTING_BATTERY(DataType.Type.SHIFTING_BATTERY, R.string.battery, Kind.COUNT, DataType.Field.SHIFTING_BATTERY_STATUS),
+    LEFT_SHIFTER_BATTERY(Ki2.DI2, R.string.battery, Kind.COUNT, read = { Ki2.shifterBattery(it, Ki2.LEFT) }),
+    RIGHT_SHIFTER_BATTERY(Ki2.DI2, R.string.battery, Kind.COUNT, read = { Ki2.shifterBattery(it, Ki2.RIGHT) }),
 }
 
 sealed interface Reading {
@@ -95,8 +102,9 @@ data class RideState(
                         Metric.AVERAGE_HEART_RATE to Reading.Value(136.0),
                         Metric.MAX_HEART_RATE to Reading.Value(182.0),
                         Metric.CADENCE to Reading.Value(88.0),
-                        Metric.AVERAGE_CADENCE to Reading.Value(84.0),
-                        Metric.MAX_CADENCE to Reading.Value(112.0),
+                        Metric.TIME to Reading.Value(5_520_000.0),
+                        Metric.NORMALIZED_POWER to Reading.Value(251.0),
+                        Metric.ENERGY to Reading.Value(1314.0),
                         Metric.INTENSITY_FACTOR to Reading.Value(0.82),
                         Metric.TRAINING_LOAD to Reading.Value(96.0),
                         Metric.BALANCE_LEFT_3S to Reading.Value(48.0),
@@ -107,6 +115,8 @@ data class RideState(
                         Metric.REAR_TEETH to Reading.Value(17.0),
                         Metric.REAR_GEARS to Reading.Value(12.0),
                         Metric.SHIFTING_BATTERY to Reading.Value(1.0),
+                        Metric.LEFT_SHIFTER_BATTERY to Reading.Value(3.0),
+                        Metric.RIGHT_SHIFTER_BATTERY to Reading.Value(3.0),
                     ),
                 profile =
                     Profile(

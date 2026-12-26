@@ -24,6 +24,13 @@ class FormatTest {
     }
 
     @Test
+    fun `el tiempo llega en milisegundos y se escribe en horas y minutos`() {
+        assertEquals("0:00", Format.value(Kind.DURATION, 59_000.0, metric, es))
+        assertEquals("1:32", Format.value(Kind.DURATION, 5_520_000.0, metric, es))
+        assertEquals("12:34", Format.value(Kind.DURATION, 45_299_999.0, metric, es))
+    }
+
+    @Test
     fun `distancia y altitud tienen unidades independientes`() {
         val mixed = Profile(imperialDistance = false, imperialElevation = true)
         assertEquals("km", Format.unit(Kind.DISTANCE, mixed))
@@ -60,8 +67,8 @@ class FormatTest {
     fun `lee cada campo de un dato con varios valores`() {
         val values = mapOf(DataType.Field.SHIFTING_FRONT_GEAR to 2.0, DataType.Field.SHIFTING_REAR_GEAR to 7.0)
         val state = StreamState.Streaming(DataPoint(DataType.Type.SHIFTING_GEARS, values))
-        assertEquals(Reading.Value(7.0), state.toReading(Metric.REAR_GEAR.field))
-        assertEquals(Reading.None, state.toReading(Metric.REAR_TEETH.field))
-        assertEquals(Reading.Searching, StreamState.Searching.toReading(null))
+        assertEquals(Reading.Value(7.0), state.toReading(Metric.REAR_GEAR))
+        assertEquals(Reading.None, state.toReading(Metric.REAR_TEETH))
+        assertEquals(Reading.Searching, StreamState.Searching.toReading(Metric.SPEED))
     }
 }
