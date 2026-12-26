@@ -80,10 +80,16 @@ data class Profile(
 data class RideState(
     val readings: Map<Metric, Reading> = emptyMap(),
     val profile: Profile = Profile(),
+    /** Zonas ya suavizadas por [ZoneDelay]; las que falten se calculan al momento. */
+    val steadyZones: Map<Metric, Int> = emptyMap(),
 ) {
     operator fun get(metric: Metric): Reading = readings[metric] ?: Reading.None
 
     fun value(metric: Metric): Double? = (this[metric] as? Reading.Value)?.value
+
+    fun zone(metric: Metric): Int? = value(metric)?.let { Format.zone(it, profile.zones(metric.kind)) }
+
+    fun steadyZone(metric: Metric): Int? = steadyZones[metric] ?: zone(metric)
 
     companion object {
         /** Datos de ejemplo para el editor de páginas. */

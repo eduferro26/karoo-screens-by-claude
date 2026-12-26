@@ -187,7 +187,7 @@ class CardsPainter(
         box: RectF,
     ) {
         val radius = box.height() / 2
-        fill.color = Theme.zoneColor(zone)
+        fill.color = theme.zoneColor(zone)
         canvas.drawRoundRect(box, radius, radius, fill)
         theme.zoneOutline?.let {
             stroke.color = it

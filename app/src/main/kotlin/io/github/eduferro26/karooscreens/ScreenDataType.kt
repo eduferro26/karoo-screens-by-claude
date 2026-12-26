@@ -2,6 +2,7 @@ package io.github.eduferro26.karooscreens
 
 import android.content.Context
 import android.content.res.Configuration
+import android.os.SystemClock
 import android.widget.RemoteViews
 import io.hammerhead.karooext.KarooSystemService
 import io.hammerhead.karooext.extension.DataTypeImpl
@@ -42,9 +43,10 @@ class ScreenDataType(
             val renderer = ScreenRenderer(context)
             val (width, height) = config.viewSize
             val preference = StylePreference(context)
+            val zones = ZoneDelay(ZONE_DELAY_MS)
             var drawn: Triple<RideState, Boolean, Style>? = null
             while (isActive) {
-                val next = Triple(state.value, isNight(context), preference.style)
+                val next = Triple(zones.apply(state.value, SystemClock.elapsedRealtime()), isNight(context), preference.style)
                 if (next != drawn) {
                     val views = RemoteViews(context.packageName, R.layout.screen)
                     views.setImageViewBitmap(R.id.screen, renderer.render(screen, next.third, next.first, next.second, width, height))
@@ -83,6 +85,9 @@ class ScreenDataType(
     private companion object {
         /** El SDK descarta las actualizaciones a más de una por segundo. */
         const val UPDATE_MS = 1000L
+
+        /** Algo menos de dos segundos, para que cuente dos vueltas de [UPDATE_MS] aunque una se adelante. */
+        const val ZONE_DELAY_MS = 1900L
     }
 }
 

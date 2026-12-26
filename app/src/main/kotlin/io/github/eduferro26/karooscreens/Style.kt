@@ -10,6 +10,8 @@ enum class Style(
 ) {
     BANDS(R.string.style_bands, R.string.style_bands_desc, ::BandsPainter),
     CARDS(R.string.style_cards, R.string.style_cards_desc, ::CardsPainter),
+    BLOCKS(R.string.style_blocks, R.string.style_blocks_desc, ::BlocksPainter),
+    GAUGE(R.string.style_gauge, R.string.style_gauge_desc, ::GaugePainter),
 }
 
 /** El estilo elegido, el mismo para todas las pantallas. */

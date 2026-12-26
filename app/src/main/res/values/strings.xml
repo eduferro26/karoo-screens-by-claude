@@ -33,6 +33,10 @@
     <string name="style_bands_desc">Fondo liso y líneas finas</string>
     <string name="style_cards">Tarjetas</string>
     <string name="style_cards_desc">Cada dato en su recuadro</string>
+    <string name="style_blocks">Bloques</string>
+    <string name="style_blocks_desc">El fondo es el color de tu zona</string>
+    <string name="style_gauge">Cuadro</string>
+    <string name="style_gauge_desc">Barras que se encienden</string>
     <string name="settings_steps">Para añadir pantallas, edita un perfil del Karoo y crea una página con un solo campo de Screens.</string>
     <string name="settings_version">Versión %1$s</string>
     <string name="back">Volver</string>

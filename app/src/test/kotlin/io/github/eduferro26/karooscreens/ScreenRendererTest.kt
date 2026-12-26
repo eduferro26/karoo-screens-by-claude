@@ -59,7 +59,7 @@ class ScreenRendererTest {
                 states.forEach { (name, state) ->
                     val day = save("${prefix}_${name}_dia", screen, style, state, false)
                     val night = save("${prefix}_${name}_noche", screen, style, state, true)
-                    assertTrue(day.getPixel(5, 5) != night.getPixel(5, 5))
+                    assertTrue(!day.sameAs(night))
                 }
                 save("${prefix}_bajo", screen, style, preview, false, 480, 590)
             }

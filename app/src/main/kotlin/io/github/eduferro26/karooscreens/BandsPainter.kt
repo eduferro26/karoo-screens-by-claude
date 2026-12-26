@@ -149,11 +149,11 @@ class BandsPainter(
         var x = MARGIN
         limits.indices.forEach { zone ->
             if (zone != active) {
-                slanted(x, y + 11f, small, SEGMENT, Theme.zoneColor(zone))
+                slanted(x, y + 11f, small, SEGMENT, theme.zoneColor(zone))
                 x += small + 5f
                 return@forEach
             }
-            val shape = slanted(x, y, big, 44f, Theme.zoneColor(zone))
+            val shape = slanted(x, y, big, 44f, theme.zoneColor(zone))
             theme.zoneOutline?.let {
                 stroke.color = it
                 stroke.strokeWidth = 3f

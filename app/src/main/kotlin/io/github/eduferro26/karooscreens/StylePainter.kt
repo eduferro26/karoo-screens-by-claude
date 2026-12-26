@@ -138,7 +138,10 @@ abstract class StylePainter(
     protected fun balanceLeft(): Double? = state.value(Metric.BALANCE_LEFT_3S)?.takeIf { it in 0.0..100.0 }
 
     /** Hacia dónde y cuánto se va el reparto, de -1 (izquierda) a 1 (derecha). */
-    protected fun balanceShift(left: Double): Float = ((50 - left).toFloat() / BALANCE_RANGE).coerceIn(-1f, 1f)
+    protected fun balanceShift(
+        left: Double,
+        range: Float = BALANCE_RANGE,
+    ): Float = ((50 - left).toFloat() / range).coerceIn(-1f, 1f)
 
     /** La marcha, por ejemplo 50×17, al mayor tamaño que quepa. */
     protected fun gear(

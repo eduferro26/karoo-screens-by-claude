@@ -8,11 +8,20 @@ Pantallas completas para el Hammerhead Karoo con un estilo visual propio. Cada p
 - **Pedaleo**: cadencia, potencia, equilibrio izquierda-derecha (3 s), marcha y baterías del cambio. Las de las manetas necesitan una versión de [Ki2](https://github.com/valterc/ki2) que las comparta.
 - **Resumen**: distancia, tiempo, velocidad media, ascenso, IF, TSS, potencia normalizada y energía.
 
-Al abrir la app se elige el estilo de todas ellas: **Franjas** (fondo liso y líneas finas) o **Tarjetas** (cada dato en su recuadro).
+Al abrir la app se elige el estilo de todas ellas:
+
+- **Franjas**: fondo liso y líneas finas.
+- **Tarjetas**: cada dato en su recuadro.
+- **Bloques**: el fondo de la potencia y del pulso es el color de la zona.
+- **Cuadro**: como un cuadro de mandos digital, con barras que se encienden.
 
 ![Franjas](docs/franjas.png)
 
 ![Tarjetas](docs/tarjetas.png)
+
+![Bloques](docs/bloques.png)
+
+![Cuadro](docs/cuadro.png)
 
 Las zonas y las unidades salen del perfil del Karoo, y los colores siguen su modo día/noche.
 
@@ -33,7 +42,10 @@ Las zonas y las unidades salen del perfil del Karoo, y los colores siguen su mod
 | `Style.kt` | Los estilos y cuál está elegido |
 | `Theme.kt` | Los colores de cada estilo, de día y de noche, y los de las zonas |
 | `StylePainter.kt` | El dibujo que comparten los estilos |
-| `BandsPainter.kt`, `CardsPainter.kt` | El dibujo de cada estilo |
+| `BandsPainter.kt`, `CardsPainter.kt`, `BlocksPainter.kt`, `GaugePainter.kt` | El dibujo de cada estilo |
+| `GridPainter.kt` | Lo común a Bloques y Cuadro |
+| `ZoneDelay.kt` | El retraso del color de zona, para que no parpadee |
+| `Scale.kt` | Entre qué valores se mueven las barras del Cuadro |
 | `SettingsActivity.kt` | La pantalla para elegir el estilo |
 | `ScreenDataType.kt` | La conexión con el Karoo |
 
@@ -45,4 +57,4 @@ Los tests dibujan la pantalla y dejan las imágenes en `app/build/capturas`.
 
 La clave `app/sideload.keystore` es pública a propósito: solo sirve para que cada versión se instale encima de la anterior.
 
-La letra de Franjas es [Barlow Semi Condensed](https://github.com/jpt/barlow) y la de Tarjetas, una modificación de [Dosis](https://github.com/impallari/Dosis); las dos, con licencia OFL (en `maquetas/fuentes`).
+Letras, todas con licencia OFL (en `maquetas/fuentes`): [Barlow Semi Condensed](https://github.com/jpt/barlow) en Franjas, una modificación de [Dosis](https://github.com/impallari/Dosis) en Tarjetas, [IBM Plex Sans](https://github.com/IBM/plex) en Bloques y [Saira Condensed](https://github.com/Omnibus-Type/Saira) en Cuadro.

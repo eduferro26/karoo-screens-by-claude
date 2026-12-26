@@ -36,9 +36,11 @@ class SettingsActivityTest {
         save(activity.findViewById(android.R.id.content), "ajustes_franjas")
         list.getChildAt(Style.CARDS.ordinal).performClick()
         save(activity.findViewById(android.R.id.content), "ajustes_tarjetas")
+        (list.parent.parent as View).scrollTo(0, list.getChildAt(Style.BLOCKS.ordinal).top)
+        save(activity.findViewById(android.R.id.content), "ajustes_abajo")
 
         assertEquals(Style.CARDS, StylePreference(app).style)
-        assertEquals(listOf(false, true), Style.entries.indices.map { list.getChildAt(it).isActivated })
+        assertEquals(Style.entries.map { it == Style.CARDS }, Style.entries.indices.map { list.getChildAt(it).isActivated })
     }
 
     @Test
