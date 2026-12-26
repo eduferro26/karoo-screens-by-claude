@@ -3,7 +3,7 @@
 @font-face{font-family:P;src:url(fuentes/ibm-plex-sans-latin-600-normal.woff2)}
 body{margin:0;background:#78839a;font-family:P;font-weight:600}
 .g{display:grid;grid-template-columns:repeat(3,480px);gap:16px;padding:16px;width:max-content}
-#zonas{grid-template-columns:repeat(4,480px)}
+#zonas{grid-template-columns:repeat(3,480px)}
 svg{display:block}
 </style>
 <div id="pantallas" class="g"></div><div id="zonas" class="g"></div>
@@ -18,11 +18,9 @@ const t=(s,x,y,z,c,a='start',o=1)=>`<text x="${x}" y="${y}" font-size="${z}" fil
 const r=(x,y,W,H,c,o=1)=>`<rect x="${x}" y="${y}" width="${W}" height="${H}" fill="${c}" opacity="${o}"/>`;
 const G=5;
 // bloque protagonista
-function main(y,h,name,sec,v,u,z,pos,med,max){const c=on(z),b=y+h-28,s=fit(v,302,152),x=fit(max,82,42);
- return r(0,y,480,h,Z[z])+t(name+(sec?' 3s':'')+' · '+u,18,y+33,27,c)+t(v,14,b-10,s,c)
- +t('Z'+(z+1),462,y+40,38,c,'end')
- +t('Media',462-w(med,42)-7,y+94,22,c,'end')+t(med,462,y+94,42,c,'end')+t('Máx',462-w(max,x)-7,y+146,22,c,'end')+t(max,462,y+146,x,c,'end')
- +r(18,b+6,444,10,c,.3)+r(18,b+6,444*pos,10,c)}
+function main(y,h,name,sec,v,u,z,pos,med,max){const c=on(z),s=fit(v,300,170),b=y+h/2+20+s*.35,x=fit(max,84,46);
+ return r(0,y,480,h,Z[z])+t(name+(sec?' 3s':'')+' · '+u,18,y+33,27,c)+t(v,14,b,s,c)
+ +t('Media',462,y+33,27,c,'end')+t(med,462,y+78,50,c,'end')+t('Máx',462,y+122,27,c,'end')+t(max,462,y+167,fit(max,110,50),c,'end')}
 function cell(x,y,W,h,name,v,u,T_,bg,ink,sec){const s=fit(v,W-30,Math.min(h<130?78:100,(h-50)/.7)),b=y+44+(Math.min(h,150)-58+s*.7)/2;
  return r(x,y,W,h,bg)+t(name+(sec?' 3s':''),x+18,y+32,26,ink||T_.mut)+t(v,x+15,b,s,ink||T_.ink)+t(u,x+W-16,y+32,25,ink||T_.mut,'end')}
 function pair(y,h,a,b,T_,bg){return cell(0,y,237.5,h,...a,T_,a[3]||bg)+cell(242.5,y,237.5,h,...b,T_,bg)}
@@ -31,11 +29,13 @@ function rodar(k){const q=T[k];return svg(q,
  main(0,194,'Potencia',1,'312','W',5,.15,'238','416')+main(199,194,'Pulso',0,'176','ppm',3,.31,'136','182')
  +cell(0,398,237.5,110,'Velocidad','31,4','km/h',q,q.alt)+cell(242.5,398,237.5,110,'Cadencia','88','rpm',q,q.alt)
  +cell(0,513,237.5,128,'Distancia','42,6','km',q,q.alt).replace('','')+cell(242.5,513,237.5,128,'Tiempo','1:32','h',q,q.alt))}
+// equilibrio: la barra azul se va hacia la pierna que más empuja; el hueco va de 45 a 55 %
+function balance(q,y,l){const h=125,x=240+Math.max(-1,Math.min(1,(50-l)/5))*66,R_=100-l,b=y+103;
+ return r(0,y,480,h,q.alt)+t('Izquierda',18,y+33,26,q.mut)+t('3s',240,y+33,26,q.mut,'middle')+t('Derecha',462,y+33,26,q.mut,'end')
+  +t(l,15,b,84,q.ink)+t('%',15+w(''+l,84)+4,b,25,q.mut)+t(R_,462-w('%',25)-4,b,84,q.ink,'end')+t('%',462,b,25,q.mut,'end')
+  +r(238.5,y+44,3,62,q.off)+r(x-8,y+44,16,62,q.act)}
 function pedaleo(k){const q=T[k];let s=cell(0,0,237.5,135,'Cadencia','88','rpm',q,q.alt)+cell(242.5,0,237.5,135,'Potencia','312','W',q,Z[5],'#fff',1);
- const y=140,h=125,x=240-.2*120; // 48/52
- s+=r(0,y,x-2.5,h,q.alt)+r(x+2.5,y,480-x-2.5,h,q.act)+t('Izquierda',18,y+33,26,q.mut)+t('Derecha',462,y+33,26,'#fff','end')
-  +t('48',15,y+105,84,q.ink)+t('%',15+w('48',84)+5,y+105,25,q.mut)+t('52',462-w('%',25)-5,y+105,84,'#fff','end')+t('%',462,y+105,25,'#fff','end');
- s+=r(238,y,4,14,q.ink)+r(238,y+h-14,4,14,q.ink);
+ s+=balance(q,140,48);
  s+=r(0,270,480,371,q.alt)+t('Marcha',18,304,26,q.mut);
  const g=q.good;for(const cx of[279,441])s+=`<circle cx="${cx}" cy="297" r="19" fill="none" stroke="${g}" stroke-width="4"/><circle cx="${cx}" cy="297" r="13" fill="${g}"/>`;
  s+=`<rect x="322" y="281" width="74" height="32" rx="4" fill="none" stroke="${g}" stroke-width="4"/>`+r(400,290,6,14,g)+r(328,287,50,20,g);
@@ -44,10 +44,9 @@ function pedaleo(k){const q=T[k];let s=cell(0,0,237.5,135,'Cadencia','88','rpm',
  for(let i=0;i<12;i++){const H=130*(1-.7*i/11);s+=r(119+i*29,600-H,24,H,i==6?q.act:q.off)}
  return svg(q,s)}
 function resumen(k){const q=T[k],h=[150,150,150,176],R=[[['Distancia','42,6','km'],['Tiempo','1:32','h']],[['Vel. media','27,8','km/h'],['Ascenso','1184','m']],[['Intensidad','0,82','IF'],['Carga','96','TSS']],[['P. normaliz.','251','W'],['Energía','1314','kJ']]];
- let y=0,s='';R.forEach((p,i)=>{p.forEach((c,j)=>{const z=i==3&&j==0;s+=cell(j*242.5,y,237.5,i==3?176:150,...c,q,z?Z[3]:q.alt,z?'#000':0)});y+=h[i]+G});return svg(q,s)}
+ let y=0,s='';R.forEach((p,i)=>{p.forEach((c,j)=>{const z=0;s+=cell(j*242.5,y,237.5,i==3?176:150,...c,q,z?Z[3]:q.alt,z?'#000':0)});y+=h[i]+G});return svg(q,s)}
 document.fonts.load('600 20px P').then(()=>{
  pantallas.innerHTML=['d','n'].map(k=>rodar(k)+pedaleo(k)+resumen(k)).join('');
- const v=['98','164','207','245','288','312','1042'],pu=[.7,.55,.5,.5,.65,.15,1];
- zonas.innerHTML=v.map((x,i)=>`<svg width="480" height="200">${main(0,200,'Potencia',1,x,'W',i,pu[i],'238',i==6?'1042':'416')}</svg>`).join('');
+ zonas.innerHTML=[50,49,48,46,53].map(l=>`<svg width="480" height="125">${balance(T.d,0,l)}</svg>`).join('')+`<svg width="480" height="125">${balance(T.n,0,48)}</svg>`;
  document.body.dataset.ok=1});
 </script>
