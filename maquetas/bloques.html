@@ -18,7 +18,7 @@ const t=(s,x,y,z,c,a='start',o=1)=>`<text x="${x}" y="${y}" font-size="${z}" fil
 const r=(x,y,W,H,c,o=1)=>`<rect x="${x}" y="${y}" width="${W}" height="${H}" fill="${c}" opacity="${o}"/>`;
 const G=5;
 // bloque protagonista
-function main(y,h,name,sec,v,u,z,pos,med,max){const c=on(z),b=y+h-28,s=fit(v,302,164),x=fit(max,82,42);
+function main(y,h,name,sec,v,u,z,pos,med,max){const c=on(z),b=y+h-28,s=fit(v,302,152),x=fit(max,82,42);
  return r(0,y,480,h,Z[z])+t(name+(sec?' 3s':'')+' · '+u,18,y+33,27,c)+t(v,14,b-10,s,c)
  +t('Z'+(z+1),462,y+40,38,c,'end')
  +t('Media',462-w(med,42)-7,y+94,22,c,'end')+t(med,462,y+94,42,c,'end')+t('Máx',462-w(max,x)-7,y+146,22,c,'end')+t(max,462,y+146,x,c,'end')
