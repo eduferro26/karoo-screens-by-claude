@@ -17,8 +17,8 @@ android {
     }
 
     signingConfigs {
-        // Clave fija y pública a propósito: solo sirve para que todas las versiones lleven la
-        // misma firma y el Karoo las acepte como actualización.
+        // Clave antigua y pública. Ya no basta para publicar: firmar.sh pone encima la nueva, que no
+        // está en el repositorio, y necesita esta para demostrar el cambio.
         create("sideload") {
             storeFile = file("sideload.keystore")
             storePassword = "karooscreens"

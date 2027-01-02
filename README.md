@@ -55,6 +55,6 @@ Las zonas y las unidades salen del perfil del Karoo, y los colores siguen su mod
 
 Los tests dibujan la pantalla y dejan las imágenes en `app/build/capturas`.
 
-La clave `app/sideload.keystore` es pública a propósito: solo sirve para que cada versión se instale encima de la anterior.
+Las versiones publicadas se firman con una clave que no está en el repositorio. `app/sideload.keystore` es la antigua, y se conserva para que las versiones nuevas se instalen encima de las anteriores.
 
 Letras, todas con licencia OFL (en `maquetas/fuentes`): [Barlow Semi Condensed](https://github.com/jpt/barlow) en Franjas, una modificación de [Dosis](https://github.com/impallari/Dosis) en Tarjetas, [IBM Plex Sans](https://github.com/IBM/plex) en Bloques y [Saira Condensed](https://github.com/Omnibus-Type/Saira) en Cuadro.

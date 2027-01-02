@@ -37,6 +37,20 @@ jobs:
           path: app/build/capturas/
           if-no-files-found: ignore
 
+      # La clave está en los secretos del repositorio. Las propuestas de otros no la reciben.
+      - name: Firmar APK
+        if: github.event_name != 'pull_request'
+        env:
+          FIRMA_BASE64: ${{ secrets.FIRMA_BASE64 }}
+          FIRMA_CLAVE: ${{ secrets.FIRMA_CLAVE }}
+          FIRMA_ALMACEN: ${{ runner.temp }}/karoo.jks
+        run: |
+          trap 'rm -f "$FIRMA_ALMACEN"' EXIT
+          base64 -d <<< "$FIRMA_BASE64" > "$FIRMA_ALMACEN"
+          apk=app/build/outputs/apk/release/app-release.apk
+          bash app/firmar.sh "$apk" firmada.apk
+          mv firmada.apk "$apk"
+
       # El Karoo y la app Companion leen manifest.json para saber qué versión hay publicada.
       - name: Preparar APK y manifest.json
         run: |
