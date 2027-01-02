@@ -57,4 +57,4 @@ Los tests dibujan la pantalla y dejan las imágenes en `app/build/capturas`.
 
 Las versiones publicadas se firman con una clave que no está en el repositorio. `app/sideload.keystore` es la antigua, y se conserva para que las versiones nuevas se instalen encima de las anteriores.
 
-Letras, todas con licencia OFL (en `maquetas/fuentes`): [Barlow Semi Condensed](https://github.com/jpt/barlow) en Franjas, una modificación de [Dosis](https://github.com/impallari/Dosis) en Tarjetas, [IBM Plex Sans](https://github.com/IBM/plex) en Bloques y [Saira Condensed](https://github.com/Omnibus-Type/Saira) en Cuadro.
+Letras, todas con licencia OFL (en `docs`): [Barlow Semi Condensed](https://github.com/jpt/barlow) en Franjas, una modificación de [Dosis](https://github.com/impallari/Dosis) en Tarjetas, [IBM Plex Sans](https://github.com/IBM/plex) en Bloques y [Saira Condensed](https://github.com/Omnibus-Type/Saira) en Cuadro.
